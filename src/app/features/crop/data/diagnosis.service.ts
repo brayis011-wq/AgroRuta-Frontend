@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { DiagnosticoPlaga, DiagnosticosSiembra } from '../models/diagnosis.model';
+import { environment } from '../../../../environments/environment';
+import { DiagnosticoPlaga, DiagnosticosSiembra } from '../../../core/models/diagnosis.model';
 
 /** Diagnóstico de plagas y enfermedades con una foto, dentro de una siembra */
 @Injectable({ providedIn: 'root' })

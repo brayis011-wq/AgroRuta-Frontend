@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
-import { CultivoService } from './crop.service';
-import { Finca, Lote, Siembra } from '../models/crop.model';
+import { CultivoService } from '../../../core/data/crop.service';
+import { Finca, Lote, Siembra } from '../../../core/models/crop.model';
 
 /** Una siembra en curso con su lote y su finca */
 export interface SiembraActiva {

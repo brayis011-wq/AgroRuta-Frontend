@@ -20,16 +20,13 @@ import { ChangePasswordFormComponent } from '../../change-password-form/change-p
 import { TwoFactorComponent } from '../../two-factor/two-factor';
 import { OpenSessionsComponent } from '../../open-sessions/open-sessions';
 import { PushToggleComponent } from '../../push-toggle/push-toggle';
-import { ProfileService } from '../../../../core/services/profile.service';
+import { ProfileService } from '../../../../core/data/profile.service';
 import {
   Perfil,
   UpdateProfileRequest,
   ChangePasswordRequest,
 } from '../../../../core/models/profile.model';
-import {
-  NotificacionesService,
-  PreferenciasCorreo,
-} from '../../../../core/services/notifications.service';
+import { NotificacionesService, PreferenciasCorreo } from '../../data/notifications.service';
 import { iniciales as inicialesDe } from '../../../../shared/iniciales';
 
 interface Toast {

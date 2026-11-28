@@ -4,8 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ChangeDetectorRef } from '@angular/core';
 import { DetalleSiembraComponent } from './planting-detail';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { DiagnosticoService } from '../../../../core/services/diagnosis.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { DiagnosticoService } from '../../data/diagnosis.service';
 
 const mockSiembra = {
   id: 1,

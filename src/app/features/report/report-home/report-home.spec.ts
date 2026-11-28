@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { ReportHomeComponent } from './report-home';
-import { ClavePeriodo, ReportService } from '../../../core/services/report.service';
+import { ClavePeriodo, ReportService } from '../../../core/data/report.service';
 import { signal } from '@angular/core';
 
 describe('ReportHomeComponent', () => {

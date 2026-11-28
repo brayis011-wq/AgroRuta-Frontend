@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PortalService } from '../../../core/services/portal.service';
+import { PortalService } from '../data/portal.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { MiNomina } from '../../../core/models/portal.model';
 import { formatoFecha, formatoNumero, formatoPesos } from '../../../shared/format';

@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { CatalogoCultivoService } from '../../../core/services/crop-catalog.service';
+import { CatalogoCultivoService } from '../../../core/data/crop-catalog.service';
 import { TipoCultivo, VariedadCultivo } from '../../../core/models/crop.model';
 import { mensajeDeError } from '../../../shared/error-message';
 

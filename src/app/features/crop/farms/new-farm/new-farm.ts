@@ -1,3 +1,4 @@
+import { formatoNumero } from '../../../../shared/format';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,12 +14,12 @@ import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
 import { Subscription, catchError, map, of, switchMap } from 'rxjs';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { FincaActivaService } from '../../../../core/services/active-farm.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import * as L from 'leaflet';
-import { GeocodingService } from '../../../../core/services/geocoding.service';
+import { GeocodingService } from '../../data/geocoding.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,10 +77,7 @@ export class NuevaFincaComponent implements AfterViewInit, OnDestroy {
 
   /** Coordenadas con 4 decimales según el idioma activo */
   fmtCoord(v: number): string {
-    return new Intl.NumberFormat(this.lang.current(), {
-      minimumFractionDigits: 4,
-      maximumFractionDigits: 4,
-    }).format(v);
+    return formatoNumero(v, this.lang.current(), 4);
   }
 
   private actualizarTextoBotonGps(): void {

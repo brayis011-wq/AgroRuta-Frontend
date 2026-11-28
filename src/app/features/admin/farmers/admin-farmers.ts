@@ -9,7 +9,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { AgricultorAdmin } from '../../../core/models/admin.model';
 import { formatoNumero, formatoPesos } from '../../../shared/format';

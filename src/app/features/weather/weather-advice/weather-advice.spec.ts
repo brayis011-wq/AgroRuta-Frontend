@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { WeatherAdviceComponent } from './weather-advice';
-import { WeatherService } from '../../../core/services/weather.service';
+import { WeatherService } from '../../../core/data/weather.service';
 
 describe('WeatherAdviceComponent', () => {
   const clima = { consejos: vi.fn() };

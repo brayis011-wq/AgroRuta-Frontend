@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
-import { GastosService } from '../../../core/services/finance.service';
+import { GastosService } from '../../../core/data/finance.service';
 import { FincaActivaService } from '../../../core/services/active-farm.service';
 import {
   CATEGORIAS_GASTO,
@@ -21,7 +21,7 @@ import {
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { AvisosService } from '../../../core/services/toast.service';
 import { FechaPipe, PesosPipe } from '../../../shared/format.pipe';
-import { ClavePeriodo, rangoPeriodo } from '../../../core/services/report.service';
+import { ClavePeriodo, rangoPeriodo } from '../../../core/data/report.service';
 import { mensajeDeError } from '../../../shared/error-message';
 
 /** Icono de cada categoría */

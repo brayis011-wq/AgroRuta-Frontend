@@ -16,7 +16,7 @@ import {
   ResumenPagos,
   PagosDelMes,
 } from '../models/worker.model';
-import { Pagina, TAMANO_PAGINA } from '../models/pagina.model';
+import { Pagina, TAMANO_PAGINA } from '../models/page.model';
 
 // ── DTOs ──────────────────────────────────────────────────────────────────────
 export interface TrabajadorRequest {

@@ -8,7 +8,7 @@ import {
 
 import { RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PortalService } from '../../../core/services/portal.service';
+import { PortalService } from '../data/portal.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { MiJornal } from '../../../core/models/portal.model';
 import { formatoFecha, formatoPesos, localeDe } from '../../../shared/format';

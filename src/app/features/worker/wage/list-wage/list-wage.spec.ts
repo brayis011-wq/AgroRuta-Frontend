@@ -9,7 +9,7 @@ import {
   JornalService,
   TrabajadorService,
   NominaService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { vi } from 'vitest';
 
 const mkJornal = (liquidado = false): any => ({

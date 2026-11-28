@@ -1,4 +1,4 @@
-import { SIN_COPIA, SIN_COPIA_EN_MEMORIA, sinCopia } from './rutas-sin-copia';
+import { SIN_COPIA, SIN_COPIA_EN_MEMORIA, sinCopia } from './uncached-routes';
 
 describe('rutas sin copia', () => {
   it('never copies session, security, admin, backups, public checks or push', () => {

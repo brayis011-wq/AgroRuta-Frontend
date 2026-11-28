@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { AdminUsuariosComponent } from './admin-users';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { UsuarioAdmin } from '../../../core/models/admin.model';
 

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DiagnosticoService } from '../../../../core/services/diagnosis.service';
+import { DiagnosticoService } from '../../data/diagnosis.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import {
   DiagnosticoPlaga,

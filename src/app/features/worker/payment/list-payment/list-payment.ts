@@ -17,7 +17,7 @@ import {
   PagoService,
   NominaService,
   TrabajadorService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { Pago, Nomina, ResumenPagos, Trabajador } from '../../../../core/models/worker.model';
 import { descargarArchivo, numeroComprobante } from '../../../../shared/download';
 import { iniciales as inicialesDe } from '../../../../shared/iniciales';

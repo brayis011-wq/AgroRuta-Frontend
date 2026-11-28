@@ -9,7 +9,7 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { BackupService, Backup } from '../../../core/services/backup.service';
+import { BackupService, Backup } from '../data/backup.service';
 import { LanguageService } from '../../../core/services/language.service';
 
 type ModalMode = 'restore' | 'delete';

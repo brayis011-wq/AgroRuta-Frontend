@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { JornalService } from '../../../core/services/worker.service';
+import { JornalService } from '../../../core/data/worker.service';
 import { RendimientoTrabajador } from '../../../core/models/worker.model';
 import { PesosPipe } from '../../../shared/format.pipe';
 import { LanguageService } from '../../../core/services/language.service';

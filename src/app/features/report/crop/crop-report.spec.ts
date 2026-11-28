@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { CropReportComponent } from './crop-report';
-import { ReportService } from '../../../core/services/report.service';
+import { ReportService } from '../../../core/data/report.service';
 
 describe('CropReportComponent', () => {
   const crear = () => {

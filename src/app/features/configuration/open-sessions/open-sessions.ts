@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
-import { SeguridadService, SesionAbierta } from '../../../core/services/security.service';
+import { SeguridadService, SesionAbierta } from '../data/security.service';
 
 /** Sesiones que se ven sin tocar "Ver todas" (la de este navegador y las usadas más recientemente) */
 const MAX_VISIBLES = 5;

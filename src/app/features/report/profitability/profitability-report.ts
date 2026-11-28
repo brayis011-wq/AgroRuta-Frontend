@@ -10,10 +10,10 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { forkJoin, of, catchError } from 'rxjs';
-import { ReportService, rangoPeriodo } from '../../../core/services/report.service';
-import { GastosService } from '../../../core/services/finance.service';
+import { ReportService, rangoPeriodo } from '../../../core/data/report.service';
+import { GastosService } from '../../../core/data/finance.service';
 import { ResumenGastos } from '../../../core/models/finance.model';
-import { CultivoService } from '../../../core/services/crop.service';
+import { CultivoService } from '../../../core/data/crop.service';
 import { ReportBase } from '../report-base';
 import { tablaRentabilidad } from '../report-csv';
 import { FilaCostos } from '../costs/costs-calc';

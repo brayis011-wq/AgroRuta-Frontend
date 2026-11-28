@@ -38,3 +38,16 @@ export function formatoFecha(valor: string | null | undefined, lang: string): st
     year: 'numeric',
   }).format(fecha);
 }
+
+/** Número con hasta `maxDecimales` (y al menos `minDecimales`) según el idioma activo */
+export function formatoNumeroHasta(
+  valor: number | null | undefined,
+  lang: string,
+  maxDecimales: number,
+  minDecimales = 0,
+): string {
+  return new Intl.NumberFormat(localeDe(lang), {
+    minimumFractionDigits: minDecimales,
+    maximumFractionDigits: maxDecimales,
+  }).format(valor ?? 0);
+}

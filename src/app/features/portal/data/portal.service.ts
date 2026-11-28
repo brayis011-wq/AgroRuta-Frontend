@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { EstadoPortal, MiJornal, MiNomina, MiPago } from '../models/portal.model';
+import { environment } from '../../../../environments/environment';
+import { EstadoPortal, MiJornal, MiNomina, MiPago } from '../../../core/models/portal.model';
 
 @Injectable({ providedIn: 'root' })
 export class PortalService {

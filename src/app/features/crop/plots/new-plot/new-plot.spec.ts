@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { NuevoLoteComponent } from './new-plot';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 
 vi.mock('leaflet', () => ({
   default: {},

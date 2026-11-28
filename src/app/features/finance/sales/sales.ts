@@ -12,11 +12,11 @@ import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subject, catchError, debounceTime, forkJoin, of, switchMap } from 'rxjs';
-import { PreciosService, VentasService } from '../../../core/services/finance.service';
+import { PreciosService, VentasService } from '../../../core/data/finance.service';
 import { KilosEnBodega, PrecioCultivo } from '../../../core/models/finance.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CultivoDisponible, JornalService } from '../../../core/services/worker.service';
-import { CultivoService } from '../../../core/services/crop.service';
+import { CultivoDisponible, JornalService } from '../../../core/data/worker.service';
+import { CultivoService } from '../../../core/data/crop.service';
 import { quedanPorCosecha } from '../../../shared/harvest-stock';
 
 /** Una cosecha de la siembra elegida con lo que queda de ella, para armar la venta */

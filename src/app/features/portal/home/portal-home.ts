@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
-import { PortalService } from '../../../core/services/portal.service';
+import { PortalService } from '../data/portal.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { EstadoPortal, MiJornal, MiNomina, MiPago } from '../../../core/models/portal.model';
 import { formatoFecha, formatoNumero, formatoPesos } from '../../../shared/format';

@@ -5,7 +5,7 @@ import {
   SiembraActiva,
   SiembrasActivasService,
   vecinos,
-} from '../../../../core/services/active-plantings.service';
+} from '../../data/active-plantings.service';
 import { FincaActivaService } from '../../../../core/services/active-farm.service';
 import {
   ChangeDetectionStrategy,
@@ -28,7 +28,7 @@ import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/route
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
 import { AyudaComponent } from '../../../../shared/help-tip/help-tip';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import {
   Siembra,
@@ -48,9 +48,9 @@ import { CostosSiembraComponent } from '../costs/costs';
 import { diasEntre, hoyIso } from '../stage-cycle/stage-cycle.logic';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { ResumenSiembra, siembraActiva } from '../../../../core/models/crop.model';
-import { formatoFecha, formatoNumero } from '../../../../shared/format';
-import { WeatherService } from '../../../../core/services/weather.service';
-import { VentasService } from '../../../../core/services/finance.service';
+import { formatoFecha, formatoNumero, formatoNumeroHasta } from '../../../../shared/format';
+import { WeatherService } from '../../../../core/data/weather.service';
+import { VentasService } from '../../../../core/data/finance.service';
 import { quedanPorCosecha } from '../../../../shared/harvest-stock';
 import { ColaSinConexionService } from '../../../../core/offline/offline-queue.service';
 import { Pendiente } from '../../../../core/offline/offline-store';
@@ -460,7 +460,7 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
   // ===== Formato según idioma activo (Intl nativo) =====
 
   fmtNum(v: number): string {
-    return new Intl.NumberFormat(this.lang.current(), { maximumFractionDigits: 2 }).format(v);
+    return formatoNumeroHasta(v, this.lang.current(), 2);
   }
 
   /** Las fechas "yyyy-MM-dd" se leen como fecha local (evita que se corra un día) */

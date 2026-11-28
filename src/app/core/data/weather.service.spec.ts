@@ -1,4 +1,4 @@
-// src/app/core/services/weather.service.spec.ts
+// src/app/core/data/weather.service.spec.ts
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';

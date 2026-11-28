@@ -1,4 +1,4 @@
-import { CropDetail, WorkerPayrollDetail } from '../../core/services/report.service';
+import { CropDetail, WorkerPayrollDetail } from '../../core/data/report.service';
 import { Celda } from '../../shared/csv';
 import { FilaCostos } from './costs/costs-calc';
 import { RentabilidadLote } from './profitability/profitability-calc';

@@ -11,7 +11,7 @@ import {
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { LaborService } from '../../../core/services/worker.service';
+import { LaborService } from '../../../core/data/worker.service';
 import { Labor } from '../../../core/models/worker.model';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 

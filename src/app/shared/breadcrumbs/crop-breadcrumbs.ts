@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Observable, catchError, defer, map, of, startWith, switchMap } from 'rxjs';
-import { CultivoService } from '../../core/services/crop.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { FincaActivaService } from '../../core/services/active-farm.service';
 import { Finca, Lote } from '../../core/models/crop.model';
 import { nombreCultivo } from '../../core/models/crop.model';

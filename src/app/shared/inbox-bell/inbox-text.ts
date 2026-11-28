@@ -1,4 +1,4 @@
-import { AvisoBandeja } from '../../core/services/inbox.service';
+import { AvisoBandeja } from './inbox.service';
 import { formatoFecha, formatoPesos, localeDe } from '../format';
 
 /** Traduce una clave con parámetros (TranslateService.instant) */

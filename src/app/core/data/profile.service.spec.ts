@@ -1,6 +1,6 @@
-// src/app/core/services/profile.service.spec.ts
+// src/app/core/data/profile.service.spec.ts
 import { TestBed } from '@angular/core/testing';
-import { AuthService } from './auth.service';
+import { AuthService } from '../services/auth.service';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ProfileService } from './profile.service';

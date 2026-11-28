@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { DiagnosticoSiembraComponent } from './diagnosis';
-import { DiagnosticoService } from '../../../../core/services/diagnosis.service';
+import { DiagnosticoService } from '../../data/diagnosis.service';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { DiagnosticoPlaga } from '../../../../core/models/diagnosis.model';
 

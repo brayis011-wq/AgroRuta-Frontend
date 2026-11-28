@@ -15,8 +15,8 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { InventarioService } from '../../../../core/services/inventory.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { InventarioService } from '../../../../core/data/inventory.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import {
   CostoEstimado,

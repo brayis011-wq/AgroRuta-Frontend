@@ -1,3 +1,4 @@
+import { formatoPesos } from '../../../shared/format';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,8 +13,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { InventarioService } from '../../../core/services/inventory.service';
-import { AgriculturalInputService } from '../../../core/services/agricultural-input.service';
+import { InventarioService } from '../../../core/data/inventory.service';
+import { AgriculturalInputService } from '../../../core/data/agricultural-input.service';
 import { AgriculturalInput, MeasurementUnit } from '../../../core/models/agricultural-input.model';
 import {
   MovimientoInventario,
@@ -134,11 +135,7 @@ export class InventarioComponent implements OnInit {
 
   pesos(v: number | null | undefined): string {
     if (v == null) return '—';
-    return new Intl.NumberFormat(this.locale(), {
-      style: 'currency',
-      currency: 'COP',
-      maximumFractionDigits: 0,
-    }).format(v);
+    return formatoPesos(v, this.lang.current());
   }
 
   /** Costo por litro o por kilo */

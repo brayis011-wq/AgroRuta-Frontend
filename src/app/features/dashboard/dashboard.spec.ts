@@ -4,14 +4,14 @@ import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { DashboardComponent } from './dashboard';
 import { AuthService } from '../../core/services/auth.service';
-import { CultivoService } from '../../core/services/crop.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { FincaActivaService } from '../../core/services/active-farm.service';
 import {
   JornalService,
   NominaService,
   PagoService,
   TrabajadorService,
-} from '../../core/services/worker.service';
+} from '../../core/data/worker.service';
 
 describe('DashboardComponent', () => {
   let svc: Record<string, any>;

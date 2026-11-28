@@ -5,8 +5,8 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { BuscadorComponent, normalizar } from './search';
 import { FincaActivaService } from '../../core/services/active-farm.service';
-import { TrabajadorService } from '../../core/services/worker.service';
-import { CultivoService } from '../../core/services/crop.service';
+import { TrabajadorService } from '../../core/data/worker.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { TranslateService } from '@ngx-translate/core';
 import { RecientesService } from '../../core/services/recent.service';
 

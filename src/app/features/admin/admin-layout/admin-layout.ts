@@ -6,7 +6,7 @@ import { filter } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
-import { ProfileService } from '../../../core/services/profile.service';
+import { ProfileService } from '../../../core/data/profile.service';
 import { TemaService } from '../../../core/services/theme.service';
 import { iniciales as inicialesDe } from '../../../shared/iniciales';
 

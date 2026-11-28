@@ -26,7 +26,7 @@ import {
   TrabajadorRequest,
   TrabajadorUpdateRequest,
   NominaRequest,
-} from '../../../core/services/worker.service';
+} from '../../../core/data/worker.service';
 import { Trabajador, Nomina, Cargo, ResumenPagos } from '../../../core/models/worker.model';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { PesosPipe, FechaPipe } from '../../../shared/format.pipe';

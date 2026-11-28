@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ListaFincasComponent } from './farm-list';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { AuthService } from '../../../../core/services/auth.service';
 
 // ── Mock completo de Leaflet ─────────────────────────────────

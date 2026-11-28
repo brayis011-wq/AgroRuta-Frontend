@@ -4,7 +4,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Router, provideRouter } from '@angular/router';
 import { CampanaComponent } from './inbox-bell';
-import { BandejaAvisosService, CADA_CUANTO_MS } from '../../core/services/inbox.service';
+import { BandejaAvisosService, CADA_CUANTO_MS } from './inbox.service';
 import { environment } from '../../../environments/environment';
 
 const base = `${environment.apiUrl}/api/notifications/inbox`;

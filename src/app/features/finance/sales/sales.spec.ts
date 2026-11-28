@@ -2,11 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { VentasComponent } from './sales';
-import { PreciosService, VentasService } from '../../../core/services/finance.service';
-import { JornalService } from '../../../core/services/worker.service';
+import { PreciosService, VentasService } from '../../../core/data/finance.service';
+import { JornalService } from '../../../core/data/worker.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { KilosEnBodega, Venta } from '../../../core/models/finance.model';
-import { CultivoService } from '../../../core/services/crop.service';
+import { CultivoService } from '../../../core/data/crop.service';
 
 /** Cosechas de la siembra 34: 380 kg vendidos 120 → de la vieja quedan 260; la de segunda está entera */
 const cosechasCafe = {

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CropReport, ReportService } from '../../../core/services/report.service';
+import { CropReport, ReportService } from '../../../core/data/report.service';
 import { ReportBase } from '../report-base';
 import { tablaCultivos } from '../report-csv';
 import { ETAPAS, filtrarSiembras, resumenCultivos, ubicacionDe } from '../report-calc';

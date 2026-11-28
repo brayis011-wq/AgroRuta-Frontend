@@ -1,5 +1,5 @@
 import { CostosSiembra } from '../../../core/models/crop.model';
-import { CropDetail } from '../../../core/services/report.service';
+import { CropDetail } from '../../../core/data/report.service';
 
 export interface FilaCostos {
   siembra: CropDetail;

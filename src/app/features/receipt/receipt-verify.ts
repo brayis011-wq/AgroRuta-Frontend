@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ComprobanteService, ComprobanteVerificado } from '../../core/services/receipt.service';
+import { ComprobanteService, ComprobanteVerificado } from './data/receipt.service';
 import { LanguageService } from '../../core/services/language.service';
 import { formatoFecha, formatoPesos } from '../../shared/format';
 

@@ -41,7 +41,7 @@ import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.servic
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { DetalleLoteComponent } from './plot-detail';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 
 describe('DetalleLoteComponent', () => {
   let component: DetalleLoteComponent;

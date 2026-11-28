@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { InventarioComponent } from './inventory';
-import { InventarioService } from '../../../core/services/inventory.service';
-import { AgriculturalInputService } from '../../../core/services/agricultural-input.service';
+import { InventarioService } from '../../../core/data/inventory.service';
+import { AgriculturalInputService } from '../../../core/data/agricultural-input.service';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
 import { StockInsumo } from '../../../core/models/inventory.model';
 

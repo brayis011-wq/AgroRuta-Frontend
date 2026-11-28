@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { formatoNumero, formatoPesos, localeDe } from '../../../../shared/format';
 import { CostosSiembra } from '../../../../core/models/crop.model';

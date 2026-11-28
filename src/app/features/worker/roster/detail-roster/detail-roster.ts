@@ -11,7 +11,7 @@ import {
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { NominaService, PagoService, PagoRequest } from '../../../../core/services/worker.service';
+import { NominaService, PagoService, PagoRequest } from '../../../../core/data/worker.service';
 import { Nomina, Pago } from '../../../../core/models/worker.model';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { PesosPipe, FechaPipe, PeriodoPipe } from '../../../../shared/format.pipe';

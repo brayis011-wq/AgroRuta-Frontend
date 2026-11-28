@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CampoService } from '../../../core/services/finance.service';
+import { CampoService } from '../../../core/data/finance.service';
 import { ResumenLluvia } from '../../../core/models/finance.model';
 import { LanguageService } from '../../../core/services/language.service';
 import { AvisosService } from '../../../core/services/toast.service';

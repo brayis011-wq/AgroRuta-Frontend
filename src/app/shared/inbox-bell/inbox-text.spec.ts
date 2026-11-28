@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AvisoBandeja } from '../../core/services/inbox.service';
+import { AvisoBandeja } from './inbox.service';
 import { haceCuanto, textoAviso } from './inbox-text';
 
 /** Traducción de prueba: devuelve la clave con sus parámetros, para ver qué se pidió */

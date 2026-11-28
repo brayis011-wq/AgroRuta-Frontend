@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
-import { WeatherService } from '../../../core/services/weather.service';
+import { WeatherService } from '../../../core/data/weather.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { Weather } from '../../../core/models/weather.model';
 import { iconoClima } from '../../../shared/weather';

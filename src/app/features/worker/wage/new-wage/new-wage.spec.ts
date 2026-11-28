@@ -9,7 +9,7 @@ import {
   JornalService,
   TrabajadorService,
   LaborService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 
 const mkTrabajador = (estado = 'ACTIVO'): any => ({
   id: 1,

@@ -4,7 +4,7 @@ import {
   MonthlyPayment,
   PayrollReport,
   WorkerPayrollDetail,
-} from '../../core/services/report.service';
+} from '../../core/data/report.service';
 
 export const ETAPAS = [
   'GERMINACION',
