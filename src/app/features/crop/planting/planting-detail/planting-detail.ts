@@ -22,12 +22,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription, of } from 'rxjs';
-import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
-import { AyudaComponent } from '../../../../shared/help-tip/help-tip';
+import { EstadoFumigacion, HoySiembraComponent } from './planting-today';
+import { FiltroHistorial, HistorialSiembraComponent } from './planting-history';
 import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import {
@@ -48,7 +48,7 @@ import { CostosSiembraComponent } from '../costs/costs';
 import { diasEntre, hoyIso } from '../stage-cycle/stage-cycle.logic';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { ResumenSiembra, siembraActiva } from '../../../../core/models/crop.model';
-import { formatoFecha, formatoNumero, formatoNumeroHasta } from '../../../../shared/format';
+import { formatoFecha, formatoNumero, formatoNumeroHasta, localeDe } from '../../../../shared/format';
 import { WeatherService } from '../../../../core/data/weather.service';
 import { VentasService } from '../../../../core/data/finance.service';
 import { quedanPorCosecha } from '../../../../shared/harvest-stock';
@@ -74,8 +74,6 @@ export const PESTANAS_SIEMBRA: { id: PestanaSiembra; icono: string; clave: strin
   selector: 'app-detalle-siembra',
   standalone: true,
   imports: [
-    DecimalPipe,
-    TitleCasePipe,
     FormsModule,
     TranslatePipe,
     CicloEtapasComponent,
@@ -88,7 +86,8 @@ export const PESTANAS_SIEMBRA: { id: PestanaSiembra; icono: string; clave: strin
     RouterLink,
     RouterOutlet,
     MigasCultivoComponent,
-    AyudaComponent,
+    HoySiembraComponent,
+    HistorialSiembraComponent,
     AnteriorSiguienteComponent,
   ],
   templateUrl: './planting-detail.html',
@@ -97,7 +96,6 @@ export const PESTANAS_SIEMBRA: { id: PestanaSiembra; icono: string; clave: strin
     '../../crop-blocks.css',
     '../../crop-dialog.css',
     './planting-detail.css',
-    './planting-detail-today.css',
     './planting-panel.css',
   ],
 })
@@ -134,13 +132,6 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
           );
   }
 
-  /** null: no se sabe todavía (se muestra Vender); 0: vendida; otro: los kilos que quedan */
-  quedanDe(item: TimelineItem): number | null {
-    return item.tipo === 'cosecha' && this.quedanCosecha.has(item.id)
-      ? this.quedanCosecha.get(item.id)!
-      : null;
-  }
-
   /** Clima actual del lote (o del municipio de la finca) */
   clima: Weather | null = null;
   consejo: ConsejoClima | null = null;
@@ -172,7 +163,7 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
   fincaLng: number | null = null;
   nombreLote: string | null = null;
   timelineCompleto: TimelineItem[] = [];
-  filtroActivo: 'todo' | 'actividad' | 'fumigacion' | 'cosecha' = 'todo';
+  filtroActivo: FiltroHistorial = 'todo';
 
   /** Anterior y siguiente entre las siembras en curso de todas las fincas */
   vecinos: { anterior: Vecino | null; siguiente: Vecino | null; posicion: number; total: number } =
@@ -186,10 +177,6 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
     return this.cola
       .pendientesDeSiembra(this.siembraId)
       .filter((p) => p.tipo === 'actividad' || p.tipo === 'fumigacion' || p.tipo === 'cosecha');
-  }
-  fechaPendiente(p: Pendiente): string {
-    const f = (p.cuerpo as { fecha?: unknown } | null)?.fecha;
-    return typeof f === 'string' ? f : p.creadoEn.slice(0, 10);
   }
   /** Cuando la cola envía lo pendiente, el historial se vuelve a pedir para mostrarlo ya guardado */
   private readonly alEnviarPendientes = effect(() => {
@@ -467,7 +454,7 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
   fmtFecha(v: string | undefined | null): string {
     if (!v) return '';
     const fecha = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00') : new Date(v);
-    return new Intl.DateTimeFormat(this.lang.current(), {
+    return new Intl.DateTimeFormat(localeDe(this.lang.current()), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -487,7 +474,7 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
     }
   }
 
-  setFiltro(filtro: 'todo' | 'actividad' | 'fumigacion' | 'cosecha'): void {
+  setFiltro(filtro: FiltroHistorial): void {
     this.filtroActivo = filtro;
     guardarEnUrl(this.router, this.route, { filtro: filtro === 'todo' ? null : filtro });
   }
@@ -542,7 +529,7 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
   }
 
   /** Días desde la última fumigación y qué tan urgente es la próxima */
-  estadoFumigacion(): { nivel: 'verde' | 'ambar' | 'rojo'; clave: string; dias: number } {
+  estadoFumigacion(): EstadoFumigacion {
     if (!this.fumigaciones.length)
       return { nivel: 'rojo', clave: 'siembra.detail.alert.noSprays', dias: 0 };
     const ultima = [...this.fumigaciones].sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
@@ -554,10 +541,6 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
     return { nivel: 'verde', clave: 'siembra.detail.alert.upToDate', dias };
   }
 
-  icono(tipo: TimelineItem['tipo']): string {
-    return { actividad: 'ti-clipboard-list', fumigacion: 'ti-spray', cosecha: 'ti-basket' }[tipo];
-  }
-
   num(v: number | null | undefined, dec = 0): string {
     return formatoNumero(v, this.lang.current(), dec);
   }
@@ -567,17 +550,6 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
     this.siembra = s;
     this.version++;
     this.cdr.detectChanges();
-  }
-
-  /** "jueves 6 nov": para avisos de los próximos días */
-  fmtDia(v: string | null | undefined): string {
-    if (!v) return '';
-    const [y, m, d] = v.split('-').map(Number);
-    return new Intl.DateTimeFormat(this.lang.current() === 'en' ? 'en-US' : 'es-CO', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'short',
-    }).format(new Date(y, m - 1, d));
   }
 
   fmtFechaLarga(v: string | null | undefined): string {

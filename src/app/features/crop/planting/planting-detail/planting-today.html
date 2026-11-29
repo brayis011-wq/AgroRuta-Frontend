@@ -1,0 +1,101 @@
+<section class="hoy" [class]="'hoy ' + (consejo() ?? 'sin-datos')">
+  <div class="hoy-clima">
+    @if (clima(); as c) {
+      <img [src]="c.iconUrl" alt="" width="64" height="64" />
+      <div>
+        <p class="eyebrow">
+          {{ 'temporadas.ui.weatherToday' | translate }}
+          @if (c.city) {
+            · {{ c.city }}
+          }
+        </p>
+        <strong class="hoy-temp">{{ c.temperature | number: '1.0-0' }}°C</strong>
+        <span class="hoy-desc">{{ c.description | titlecase }}</span>
+      </div>
+    } @else {
+      <span class="ic gris"><i class="ti ti-cloud-off"></i></span>
+      <div>
+        <p class="eyebrow">{{ 'temporadas.ui.weatherToday' | translate }}</p>
+        <span class="hoy-desc">{{ 'temporadas.ui.noWeather' | translate }}</span>
+      </div>
+    }
+  </div>
+  @if (clima(); as c) {
+    <dl class="hoy-datos">
+      <div>
+        <dt><i class="ti ti-droplet"></i> {{ 'weather.humidity' | translate }}</dt>
+        <dd>{{ c.humidity }}%</dd>
+      </div>
+      <div>
+        <dt><i class="ti ti-wind"></i> {{ 'weather.wind' | translate }}</dt>
+        <dd>{{ c.windSpeed | number: '1.0-1' }} m/s</dd>
+      </div>
+      <div>
+        <dt><i class="ti ti-temperature"></i> {{ 'weather.feelsLike' | translate }}</dt>
+        <dd>{{ c.feelsLike | number: '1.0-0' }}°C</dd>
+      </div>
+    </dl>
+  }
+  <div class="hoy-decision">
+    @if (consejo(); as consejo) {
+      <p class="consejo" [class]="'consejo ' + consejo">
+        <i
+          class="ti"
+          [class.ti-circle-check]="consejo === 'good'"
+          [class.ti-cloud-rain]="consejo === 'rain'"
+          [class.ti-wind]="consejo === 'wind'"
+          [class.ti-sun-high]="consejo === 'hot'"
+        ></i>
+        {{ 'layout.weather.' + consejo | translate }}
+      </p>
+    }
+    @if (activa() && resumen(); as resumen) {
+      @if (resumen.carencia; as c) {
+        <p class="alerta-cultivo rojo">
+          <i class="ti ti-basket-off"></i>
+          <span
+            ><b>{{
+              'temporadas.carencia.noHarvestUntil' | translate: { date: fmtDia(c.libreDesde) }
+            }}</b>
+            <small
+              >{{ c.producto }} ·
+              {{
+                (c.diasRestantes === 1 ? 'temporadas.carencia.leftOne' : 'temporadas.carencia.left')
+                  | translate: { days: c.diasRestantes }
+              }}</small
+            ></span
+          >
+          <app-ayuda clave="help.carencia" termino="help.carenciaTerm" />
+        </p>
+      } @else {
+        <p class="alerta-cultivo verde">
+          <i class="ti ti-basket-check"></i>
+          <span
+            ><b>{{ 'temporadas.carencia.canHarvest' | translate }}</b></span
+          >
+          <app-ayuda clave="help.carencia" termino="help.carenciaTerm" />
+        </p>
+      }
+      @if (resumen.reentrada; as r) {
+        <p class="alerta-cultivo ambar">
+          <i class="ti ti-door-off"></i>
+          <span
+            ><b>{{
+              'temporadas.carencia.noEntryUntil' | translate: { date: fmtDia(r.libreDesde) }
+            }}</b>
+            <small
+              >{{ r.producto }} ·
+              {{ 'temporadas.carencia.reentryHours' | translate: { hours: r.valor } }}</small
+            ></span
+          >
+          <app-ayuda clave="help.reentrada" termino="help.reentradaTerm" />
+        </p>
+      }
+    }
+    @if (activa() && fumigacion(); as est) {
+      <p class="fumi" [class]="'fumi ' + est.nivel">
+        <i class="ti ti-spray"></i> {{ est.clave | translate: { days: est.dias } }}
+      </p>
+    }
+  </div>
+</section>
