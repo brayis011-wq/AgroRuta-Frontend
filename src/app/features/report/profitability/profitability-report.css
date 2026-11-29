@@ -208,6 +208,7 @@ td.pierde {
 .gg-cifras .real dd {
   color: var(--ar-verde-700);
 }
-.gg-cifras dd.pierde {
+.gg-cifras dd.pierde,
+.gg-cifras .real dd.pierde {
   color: var(--ar-rojo);
 }
