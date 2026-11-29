@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AvisoBandeja, BandejaAvisosService } from '../../core/services/inbox.service';
+import { AvisoBandeja, BandejaAvisosService } from './inbox.service';
 import { LanguageService } from '../../core/services/language.service';
 import { TextoAviso, haceCuanto, textoAviso } from './inbox-text';
 

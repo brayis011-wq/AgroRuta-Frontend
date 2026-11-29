@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { formatoNumero, localeDe } from '../../../../shared/format';
 import { EventoCalendario } from '../../../../core/models/crop.model';

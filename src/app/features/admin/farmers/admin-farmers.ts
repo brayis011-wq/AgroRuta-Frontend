@@ -8,8 +8,9 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
-import { AdminService } from '../../../core/services/admin.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { descargarCsv } from '../../../shared/csv';
+import { AdminService } from '../data/admin.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { AgricultorAdmin } from '../../../core/models/admin.model';
 import { formatoNumero, formatoPesos } from '../../../shared/format';
@@ -27,6 +28,7 @@ type Orden = 'nombre' | 'hectareas' | 'trabajadores' | 'pagado';
 export class AdminAgricultoresComponent implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly lang = inject(LanguageService);
+  private readonly translate = inject(TranslateService);
   private readonly cdr = inject(ChangeDetectorRef);
 
   agricultores: AgricultorAdmin[] = [];
@@ -76,5 +78,35 @@ export class AdminAgricultoresComponent implements OnInit {
 
   pesos(valor: number): string {
     return formatoPesos(valor, this.lang.current());
+  }
+
+  exportarCsv(): void {
+    const t = (k: string) => this.translate.instant('admin.farmers.csv.' + k);
+    descargarCsv(
+      t('file'),
+      [
+        t('name'),
+        t('email'),
+        t('status'),
+        t('farms'),
+        t('hectares'),
+        t('workers'),
+        t('payrolls'),
+        t('paid'),
+        t('since'),
+      ],
+      this.visibles.map((a) => [
+        a.nombre,
+        a.email,
+        this.translate.instant(a.activo ? 'admin.common.active' : 'admin.common.inactive'),
+        a.fincas,
+        a.hectareas,
+        a.trabajadoresActivos,
+        a.nominas,
+        a.totalPagado,
+        a.fechaCreacion ? a.fechaCreacion.slice(0, 10) : null,
+      ]),
+      this.lang.current(),
+    );
   }
 }

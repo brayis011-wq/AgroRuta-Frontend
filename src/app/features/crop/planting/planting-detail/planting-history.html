@@ -1,0 +1,169 @@
+<section class="tarjeta historial">
+  <header>
+    <h2><i class="ti ti-history"></i> {{ 'siembra.detail.history.title' | translate }}</h2>
+    <div class="filtros" role="group">
+      @for (f of ['todo', 'actividad', 'fumigacion', 'cosecha']; track f) {
+        <button
+          type="button"
+          class="filtro"
+          [class.on]="filtro() === f"
+          [attr.aria-pressed]="filtro() === f"
+          (click)="filtroCambio.emit($any(f))"
+        >
+          {{
+            (f === 'todo'
+              ? 'siembra.detail.history.filterAll'
+              : f === 'actividad'
+                ? 'siembra.detail.history.filterActivities'
+                : f === 'fumigacion'
+                  ? 'siembra.detail.history.filterSprays'
+                  : 'siembra.detail.history.filterHarvests'
+            ) | translate
+          }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- Registrado sin señal en esta siembra: se envía solo cuando vuelva la conexión -->
+  @if (pendientes().length) {
+    <ul class="registros por-enviar" [attr.aria-label]="'offline.inHistory' | translate">
+      @for (p of pendientes(); track p.id) {
+        <li class="registro">
+          <span
+            class="ic"
+            [class.gris]="p.tipo === 'actividad'"
+            [class.azul]="p.tipo === 'fumigacion'"
+            [class.ambar]="p.tipo === 'cosecha'"
+          >
+            <i class="ti" [class]="'ti ' + icono($any(p.tipo))"></i>
+          </span>
+          <div class="reg-txt">
+            <strong>{{ 'offline.tipo.' + p.tipo | translate }}</strong>
+            <small>{{ 'offline.inHistoryHint' | translate }}</small>
+          </div>
+          <time>{{ fmtFecha(fechaPendiente(p)) }}</time>
+          <span class="reg-btns">
+            <span class="vendida por-enviar-chip"
+              ><i class="ti ti-cloud-upload"></i
+              ><span>{{ 'offline.inHistory' | translate }}</span></span
+            >
+          </span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (!total() && !pendientes().length) {
+    <div class="vacio">
+      <i class="ti ti-notebook"></i>
+      <p>{{ 'siembra.detail.history.emptyAll' | translate }}</p>
+    </div>
+  } @else if (!items().length) {
+    <p class="nada">{{ 'siembra.detail.history.emptyFilter' | translate }}</p>
+  } @else {
+    <ul class="registros">
+      @for (item of items(); track item.tipo + item.id) {
+        <li
+          class="registro"
+          [id]="'reg-' + item.tipo + '-' + item.id"
+          [class.recien]="resaltar() === item.tipo + '-' + item.id"
+        >
+          <span
+            class="ic"
+            [class.gris]="item.tipo === 'actividad'"
+            [class.azul]="item.tipo === 'fumigacion'"
+            [class.ambar]="item.tipo === 'cosecha'"
+          >
+            <i class="ti" [class]="'ti ' + icono(item.tipo)"></i>
+          </span>
+          <div class="reg-txt">
+            <strong>{{ item.tituloKey ? (item.tituloKey | translate) : item.titulo }}</strong>
+            <small>
+              @switch (item.tipo) {
+                @case ('actividad') {
+                  {{ item.detalle }}
+                }
+                @case ('fumigacion') {
+                  {{ num(item.dosis, 2) }}
+                  {{ 'enums.unidadMedida.' + item.unidad | translate }} · {{ num(item.area, 2) }} ha
+                  @if (item.carencia) {
+                    ·
+                    {{ 'temporadas.carencia.daysShort' | translate: { days: item.carencia } }}
+                  }
+                  @if (item.reentrada) {
+                    ·
+                    {{ 'temporadas.carencia.reentryShort' | translate: { hours: item.reentrada } }}
+                  }
+                }
+                @case ('cosecha') {
+                  {{ 'siembra.detail.history.quality' | translate }}:
+                  {{ 'enums.calidadCosecha.' + item.calidad | translate }}
+                  @if (item.recolectores) {
+                    ·
+                    {{ 'siembra.harvest.pickersCount' | translate: { n: item.recolectores } }}
+                  }
+                  @if (item.enCarencia) {
+                    ·
+                    <b class="en-carencia">{{
+                      'temporadas.carencia.harvestedInside' | translate
+                    }}</b>
+                  }
+                  @if (quedanDe(item); as q) {
+                    @if (q < (item.kg ?? 0)) {
+                      ·
+                      <b class="parcial">{{
+                        'siembra.harvest.leftToSell' | translate: { kg: num(q, 1) }
+                      }}</b>
+                    }
+                  }
+                }
+              }
+            </small>
+            @if (item.extra) {
+              <small class="extra">{{ item.extra }}</small>
+            }
+          </div>
+          <time>{{ fmtFecha(item.fecha) }}</time>
+          <span class="reg-btns">
+            @if (item.tipo === 'cosecha') {
+              <!-- Lo cosechado queda en la bodega de Ventas: de ahí se vende poniéndole precio; la ya vendida lo dice -->
+              @if (quedanDe(item) === 0) {
+                <span class="vendida" [title]="'siembra.harvest.soldHint' | translate"
+                  ><i class="ti ti-circle-check"></i
+                  ><span>{{ 'siembra.harvest.sold' | translate }}</span></span
+                >
+              } @else {
+                <a
+                  class="reg-btn"
+                  routerLink="/finance/sales"
+                  [queryParams]="{ siembra: siembraId() }"
+                  [title]="'siembra.harvest.sell' | translate"
+                  ><i class="ti ti-shopping-cart"></i
+                  ><span>{{ 'siembra.harvest.sell' | translate }}</span></a
+                >
+              }
+            }
+            <button
+              type="button"
+              class="reg-btn"
+              (click)="editar.emit(item)"
+              [title]="'common.edit' | translate"
+            >
+              <i class="ti ti-pencil"></i><span>{{ 'common.edit' | translate }}</span>
+            </button>
+            <button
+              type="button"
+              class="reg-btn peligro"
+              (click)="eliminar.emit(item)"
+              [title]="'temporadas.registro.delete' | translate"
+              [attr.aria-label]="'temporadas.registro.delete' | translate"
+            >
+              <i class="ti ti-trash"></i>
+            </button>
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</section>

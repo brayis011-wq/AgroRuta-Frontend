@@ -8,7 +8,7 @@ import {
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { AgricultorDetalleAdmin } from '../../../core/models/admin.model';
 import { formatoFecha, formatoNumero, formatoPesos } from '../../../shared/format';

@@ -454,3 +454,9 @@ a.por-vender:hover {
   color: var(--ar-ambar);
   background: var(--ar-ambar-bg);
 }
+
+/* Cosecha hecha dentro del periodo de carencia (en el historial) */
+.en-carencia {
+  color: var(--ar-ambar);
+  font-weight: 600;
+}

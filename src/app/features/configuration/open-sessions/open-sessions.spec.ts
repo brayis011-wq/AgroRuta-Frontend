@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { OpenSessionsComponent } from './open-sessions';
-import { SeguridadService, SesionAbierta } from '../../../core/services/security.service';
+import { SeguridadService, SesionAbierta } from '../data/security.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
 

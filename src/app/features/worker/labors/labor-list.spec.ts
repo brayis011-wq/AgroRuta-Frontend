@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { of, throwError } from 'rxjs';
 import { ChangeDetectorRef } from '@angular/core';
 import { ListaLaboresComponent } from './labor-list';
-import { LaborService } from '../../../core/services/worker.service';
+import { LaborService } from '../../../core/data/worker.service';
 
 const mockActividades = [
   { id: 1, nombre: 'Poda', descripcion: 'Poda de ramas', activo: true },

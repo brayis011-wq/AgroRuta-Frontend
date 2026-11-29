@@ -6,7 +6,7 @@
   "gastos": {"title":"Gastos generales","subtitle":"Transporte, herramientas o servicios que no son de una siembra en particular. Se restan en la rentabilidad para ver la ganancia real.","seeProfit":"Ver rentabilidad","new":"Nuevo gasto","farm":"Finca","allFarms":"Todas las fincas","kpi":{"total":"Gastado en el periodo","count":"{{count}} gastos","top":"En lo que más se gasta","topFarm":"Finca con más gastos"},"byCategory":"Por categoría","list":"Gastos","emptyTitle":"Sin gastos en este periodo","empty":"Anota aquí lo que pagas para la finca y no es de una siembra: el flete, una guadaña, la luz del beneficiadero…","col":{"date":"Fecha","what":"En qué","category":"Categoría","farm":"Finca","amount":"Valor"},"formNew":"Nuevo gasto","formEdit":"Editar gasto","formHelp":"Lo que es de una siembra se anota en la siembra (actividad o fumigación).","category":"Categoría","what":"¿En qué se gastó? *","whatPlaceholder":"Ej: Flete de abono a la finca","amount":"Valor ($) *","date":"Fecha *","chooseFarm":"Elige la finca","saved":"Gasto guardado","confirmDelete":"¿Eliminar el gasto \"{{what}}\"?","errors":{"load":"No se pudieron cargar los gastos","incomplete":"Elige la finca y escribe en qué se gastó, el valor y la fecha.","save":"No se pudo guardar el gasto","delete":"No se pudo eliminar el gasto"}},
   "shortcuts": {"title":"Atajos de teclado","search":"Buscar","new":"Nuevo (según la pantalla)","home":"Ir al Inicio","crops":"Ir a Cultivos","team":"Ir a Equipo","wages":"Ir a Jornales","payrolls":"Ir a Nóminas","reports":"Ir a Reportes","help":"Ver esta lista"},
   "unsaved": {"title":"¿Salir sin guardar?","message":"Lo que escribiste en este formulario se va a perder.","leave":"Salir sin guardar"},
-  "inbox": {"title":"Avisos","short":"Avisos","open":"Abrir avisos","openUnread":"Abrir avisos ({{count}} sin leer)","close":"Cerrar avisos","markAll":"Marcar todo como leído","unread":"Sin leer","empty":"No tienes avisos","emptyHint":"Aquí verás los pagos, las solicitudes de acceso y el resumen de cada mañana.","error":"No se pudieron cargar los avisos. Intenta de nuevo en un momento.","settings":"Configurar avisos","period":"del {{from}} al {{to}}","yourEmployer":"Tu empleador","types":{"PAGO_REGISTRADO":{"title":"Te registraron un pago","body":"Recibiste {{amount}}"},"ACCESO_SOLICITADO":{"title":"Solicitud de acceso al portal","body":"{{worker}} quiere ver sus jornales y pagos. Apruébalo o recházalo."},"ACCESO_RESUELTO":{"approved":{"title":"Ya puedes entrar a tu portal","body":"{{employer}} aprobó tu acceso. Ya ves tus jornales, nóminas y pagos."},"rejected":{"title":"Tu solicitud no fue aprobada","body":"Si crees que es un error, habla con {{employer}}."},"removed":{"title":"Tu acceso al portal fue retirado","body":"Si crees que es un error, habla con {{employer}}."}},"RESUMEN_DIA":{"title":"Tu finca hoy"}},"summary":{"alertas":"Avisos del cultivo: {{count}}","clima":"Alertas de clima: {{count}}","insumos":"Insumos por acabarse: {{count}}","generic":"Hay cosas para revisar hoy"}},
+  "inbox": {"title":"Avisos","short":"Avisos","open":"Abrir avisos","openUnread":"Abrir avisos ({{count}} sin leer)","close":"Cerrar avisos","markAll":"Marcar todo como leído","unread":"Sin leer","empty":"No tienes avisos","emptyHint":"Aquí verás los pagos, las solicitudes de acceso y el resumen de cada mañana.","error":"No se pudieron cargar los avisos. Intenta de nuevo en un momento.","settings":"Configurar avisos","period":"del {{from}} al {{to}}","yourEmployer":"Tu empleador","types":{"PAGO_REGISTRADO":{"title":"Te registraron un pago","body":"Recibiste {{amount}}"},"ACCESO_SOLICITADO":{"title":"Solicitud de acceso al portal","body":"{{worker}} quiere ver sus jornales y pagos. Apruébalo o recházalo."},"ACCESO_RESUELTO":{"approved":{"title":"Ya puedes entrar a tu portal","body":"{{employer}} aprobó tu acceso. Ya ves tus jornales, nóminas y pagos."},"rejected":{"title":"Tu solicitud no fue aprobada","body":"Si crees que es un error, habla con {{employer}}."},"removed":{"title":"Tu acceso al portal fue retirado","body":"Si crees que es un error, habla con {{employer}}."}},"RESUMEN_DIA":{"title":"Tu finca hoy"},"ANUNCIO":{"title":"Anuncio"}},"summary":{"alertas":"Avisos del cultivo: {{count}}","clima":"Alertas de clima: {{count}}","insumos":"Insumos por acabarse: {{count}}","generic":"Hay cosas para revisar hoy"}},
   "slowServer": {"title":"El servidor está tardando en responder","desc":"Si estuvo un rato sin uso, puede tardar hasta un minuto en despertar. No cierres la página."},
   "firstSteps": {"title":"Primeros pasos","subtitle":"Cinco pasos para dejar lista tu cuenta. Se van marcando solos.","progress":"{{done}} de {{total}}","hide":"Ocultar","hideHint":"No volver a mostrar en este navegador","start":"Empezar","go":"Ir","done":"Hecho","steps":{"farm":{"title":"Crea tu finca","desc":"Ubícala en el mapa para ver el clima del lugar."},"plot":{"title":"Dibuja un lote","desc":"Las partes de la finca donde siembras."},"planting":{"title":"Registra una siembra","desc":"Qué sembraste y cuándo. Ahí anotas fumigaciones y cosechas."},"worker":{"title":"Agrega un trabajador","desc":"Con su cargo y lo que gana por día."},"wage":{"title":"Registra un jornal","desc":"Cada día trabajado. Con los jornales se arma la nómina."}}},
   "help": {"open":"¿Qué es {{term}}?","carenciaTerm":"Carencia","carencia":"Días que hay que esperar después de fumigar antes de cosechar, para que el producto no llegue a lo que se vende o se come. Lo dice la etiqueta del producto.","reentradaTerm":"Reentrada","reentrada":"Horas en que nadie debe entrar al lote después de fumigar, para no tocar ni respirar el producto. También lo dice la etiqueta.","portalTerm":"Acceso a la app","portal":"El trabajador crea su cuenta con su cédula y, si lo apruebas, ve en su celular sus jornales, nóminas y pagos. Solo ve lo suyo y no puede cambiar nada."},
@@ -1263,7 +1263,11 @@
       "inputs": "Insumos",
       "crops": "Cultivos",
       "backups": "Copias de seguridad",
-      "account": "Mi cuenta"
+      "account": "Mi cuenta",
+      "status": "Estado del sistema",
+      "usage": "Uso de la app",
+      "log": "Bitácora",
+      "announcements": "Anuncios"
     },
     "common": {
       "refresh": "Actualizar",
@@ -1273,7 +1277,12 @@
       "inactive": "Inactivo"
     },
     "summary": {
-      "line": {"farms": "{{count}} fincas", "farmsOne": "{{count}} finca", "workers": "{{count}} trabajadores", "workersOne": "{{count}} trabajador"},
+      "line": {
+        "farms": "{{count}} fincas",
+        "farmsOne": "{{count}} finca",
+        "workers": "{{count}} trabajadores",
+        "workersOne": "{{count}} trabajador"
+      },
       "recentUsers": "Cuentas recientes",
       "paid": "pagado",
       "noFarmers": "Todavía no hay agricultores registrados.",
@@ -1344,12 +1353,60 @@
       "errors": {
         "load": "No se pudieron cargar los usuarios.",
         "save": "No se pudo guardar el cambio."
+      },
+      "unverified": "Correo sin confirmar",
+      "more": "Más",
+      "moreOf": "Más acciones de {{name}}",
+      "exportCsv": "Exportar CSV",
+      "csv": {
+        "file": "usuarios",
+        "name": "Nombre",
+        "email": "Correo",
+        "role": "Rol",
+        "status": "Estado",
+        "verified": "Correo confirmado",
+        "phone": "Teléfono",
+        "since": "Registro",
+        "yes": "Sí",
+        "no": "No"
+      },
+      "tools": {
+        "title": "Cuenta de {{name}}",
+        "sessions": "Sesiones abiertas",
+        "noSessions": "No tiene sesiones abiertas.",
+        "unknownDevice": "Dispositivo sin identificar",
+        "lastUse": "Último uso {{date}}",
+        "closeAll": "Cerrar todas las sesiones",
+        "closeAllHint": "Tendrá que volver a iniciar sesión en cada dispositivo (como mucho en 15 minutos se cierra del todo).",
+        "links": "Enlaces por correo",
+        "sendReset": "Mandar enlace para contraseña nueva",
+        "resendVerify": "Reenviar enlace para confirmar el correo",
+        "inactiveHint": "La cuenta está desactivada: actívala para mandarle enlaces.",
+        "selfHint": "Tus propias sesiones se cierran en Mi cuenta › Seguridad.",
+        "done": {
+          "closed": "Se cerraron {{count}} sesiones de {{name}}.",
+          "reset": "Le mandamos a {{email}} el enlace para elegir una contraseña nueva.",
+          "verify": "Le reenviamos a {{email}} el enlace para confirmar su correo."
+        },
+        "errors": {
+          "sessions": "No se pudieron cargar las sesiones.",
+          "action": "No se pudo hacer. Inténtalo de nuevo."
+        }
+      },
+      "locked": {
+        "title": "Cuentas bloqueadas",
+        "hint": "Se bloquean 15 minutos tras 10 contraseñas equivocadas seguidas. Desbloquea solo si sabes que es la persona.",
+        "until": "Bloqueada hasta las {{time}}",
+        "attempts": "{{count}} intentos",
+        "unlock": "Desbloquear",
+        "done": "Se desbloqueó {{email}}: ya puede volver a intentar."
       }
     },
     "farmers": {
       "title": "Agricultores",
       "subtitle": "Consulta las fincas, trabajadores y nóminas de cada agricultor.",
-      "count": "{{count}} agricultores", "countOne": "1 agricultor",
+      "count": "{{count}} agricultores",
+      "countOne": "1 agricultor",
       "search": "Buscar agricultor",
       "sortBy": "Ordenar por",
       "sort": {
@@ -1389,7 +1446,20 @@
       },
       "noFarms": "Este agricultor no tiene fincas.",
       "noWorkers": "Este agricultor no tiene trabajadores.",
-      "noPayrolls": "Este agricultor no ha generado nóminas."
+      "noPayrolls": "Este agricultor no ha generado nóminas.",
+      "exportCsv": "Exportar CSV",
+      "csv": {
+        "file": "agricultores",
+        "name": "Nombre",
+        "email": "Correo",
+        "status": "Estado",
+        "farms": "Fincas",
+        "hectares": "Hectáreas",
+        "workers": "Trabajadores activos",
+        "payrolls": "Nóminas",
+        "paid": "Total pagado",
+        "since": "Registro"
+      }
     },
     "crops": {
       "title": "Cultivos y variedades",
@@ -1414,7 +1484,11 @@
       "loadError": "No se pudo cargar el catálogo de cultivos."
     },
     "inputs": {
-      "filter": {"all": "Todos", "active": "Activos", "inactive": "Inactivos"},
+      "filter": {
+        "all": "Todos",
+        "active": "Activos",
+        "inactive": "Inactivos"
+      },
       "filterState": "Filtrar por estado",
       "statusError": "No se pudo cambiar el estado del insumo.",
       "deactivated": "{{name}} se desactivó. Ya no aparecerá al registrar fumigaciones.",
@@ -1446,6 +1520,142 @@
         "name": "Escribe el nombre (máximo 150 caracteres).",
         "dose": "La dosis debe ser mayor a 0.",
         "reentry": "No puede ser negativo."
+      }
+    },
+    "log": {
+      "title": "Bitácora",
+      "subtitle": "Lo que se hizo en el sistema, quién y cuándo.",
+      "all": "Todas las acciones",
+      "filter": "Filtrar por acción",
+      "empty": "Todavía no hay acciones registradas.",
+      "when": "Cuándo",
+      "who": "Quién",
+      "action": "Acción",
+      "detail": "Detalle",
+      "system": "Sistema",
+      "page": "Página {{page}} de {{pages}}",
+      "prev": "Anteriores",
+      "next": "Siguientes",
+      "errors": {
+        "load": "No se pudo cargar la bitácora."
+      },
+      "actions": {
+        "USUARIO_ESTADO": "Cuenta activada o desactivada",
+        "USUARIO_ROL": "Cambio de rol",
+        "CUENTA_DESBLOQUEADA": "Cuenta desbloqueada",
+        "SESIONES_CERRADAS": "Sesiones cerradas",
+        "ENLACE_CONTRASENA": "Enlace de contraseña",
+        "ENLACE_VERIFICACION": "Enlace de verificación",
+        "COPIA_CREADA": "Copia creada",
+        "COPIA_RESTAURADA": "Copia restaurada",
+        "COPIA_BORRADA": "Copia borrada",
+        "INSUMO_CREADO": "Insumo agregado",
+        "INSUMO_EDITADO": "Insumo editado",
+        "INSUMO_ESTADO": "Insumo activado o desactivado",
+        "INSUMO_BORRADO": "Insumo quitado",
+        "CULTIVO_CREADO": "Cultivo agregado",
+        "VARIEDAD_CREADA": "Variedad agregada",
+        "CULTIVO_ESTADO": "Cultivo activado o desactivado",
+        "VARIEDAD_ESTADO": "Variedad activada o desactivada",
+        "PRECIOS_ACTUALIZADOS": "Precios SIPSA actualizados",
+        "ANUNCIO": "Anuncio enviado",
+        "LIMITES_IA": "Límites de la IA"
+      }
+    },
+    "status": {
+      "title": "Estado del sistema",
+      "subtitle": "Copias, precios, servicios externos, IA y servidor de un vistazo.",
+      "refresh": "Actualizar",
+      "noData": "Sin datos",
+      "backups": {
+        "title": "Copias de seguridad",
+        "none": "Todavía no hay copias.",
+        "last": "Última: {{date}}",
+        "count": "{{count}} guardadas · {{size}}",
+        "open": "Ver copias"
+      },
+      "prices": {
+        "title": "Precios SIPSA",
+        "week": "Semana del {{date}}",
+        "updated": "Traídos {{date}}",
+        "none": "Todavía no hay precios.",
+        "updating": "Actualizando ahora…",
+        "error": "Último intento falló: {{error}}"
+      },
+      "services": {
+        "title": "Servicios externos",
+        "mail": "Correo (Gmail)",
+        "weather": "Clima (OpenWeather)",
+        "ok": "Funciona",
+        "mailMissing": "Sin configurar",
+        "weatherDown": "No responde"
+      },
+      "ai": {
+        "title": "Diagnóstico con IA",
+        "off": "Apagado: falta la clave de la IA en el servidor.",
+        "used": "{{used}} de {{total}} fotos hoy",
+        "perPerson": "Por persona al día",
+        "total": "Entre todos al día",
+        "fromServer": "Rigen los del servidor.",
+        "custom": "Cambiados aquí.",
+        "save": "Guardar límites",
+        "saved": "Límites guardados.",
+        "invalid": "El límite por persona no puede pasar del total (0 a 5000)."
+      },
+      "server": {
+        "title": "Servidor",
+        "db": "Base de datos: versión {{version}}",
+        "since": "Encendido desde {{date}}",
+        "memory": "Memoria: {{used}} de {{max}} MB"
+      },
+      "locked": "{{count}} cuentas bloqueadas por intentos fallidos",
+      "noLocked": "Ninguna cuenta bloqueada",
+      "seeUsers": "Ver en Usuarios",
+      "errors": {
+        "load": "No se pudo cargar el estado del sistema."
+      }
+    },
+    "usage": {
+      "title": "Uso de la app",
+      "subtitle": "Quién está entrando y qué se está registrando.",
+      "weekly": "Personas que entraron por semana",
+      "week": "Semana del {{date}}",
+      "people": "{{count}} personas",
+      "records": "Registros de los últimos 30 días",
+      "modules": {
+        "JORNALES": "Jornales",
+        "COSECHAS": "Cosechas",
+        "FUMIGACIONES": "Fumigaciones",
+        "ACTIVIDADES": "Actividades",
+        "VENTAS": "Ventas",
+        "GASTOS": "Gastos",
+        "PAGOS": "Pagos",
+        "DIAGNOSTICOS": "Diagnósticos con IA"
+      },
+      "inactive": "Agricultores sin entrar en {{days}} días",
+      "noneInactive": "Todos los agricultores activos entraron en este tiempo.",
+      "never": "Nunca entró",
+      "lastSeen": "Última vez: {{date}}",
+      "note": "Se cuenta desde que existe el registro diario de uso; las semanas anteriores pueden salir incompletas.",
+      "errors": {
+        "load": "No se pudo cargar el uso de la app."
+      }
+    },
+    "announce": {
+      "title": "Anuncios",
+      "subtitle": "Un aviso en la bandeja (campana) de todas las personas o de un rol.",
+      "titleLabel": "Título",
+      "message": "Mensaje",
+      "to": "Para",
+      "all": "Todas las cuentas activas",
+      "send": "Enviar anuncio",
+      "confirmTitle": "¿Enviar el anuncio?",
+      "confirmText": "Les llegará a {{to}}. No se puede deshacer.",
+      "sent": "El anuncio les llegó a {{count}} personas.",
+      "hint": "Úsalo para avisos de todos: un mantenimiento, una función nueva, un cambio importante.",
+      "chars": "{{n}} de {{max}}",
+      "errors": {
+        "send": "No se pudo enviar el anuncio."
       }
     }
   },

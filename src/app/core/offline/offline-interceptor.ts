@@ -3,7 +3,7 @@ import { inject } from '@angular/core';
 import { Observable, catchError, from, map, of, switchMap, tap, throwError, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { esNuestraApi } from '../interceptors/api-url';
-import { SIN_COPIA, sinCopia } from '../interceptors/rutas-sin-copia';
+import { SIN_COPIA, sinCopia } from '../interceptors/uncached-routes';
 import { CABECERA_ENVIO, ColaSinConexionService, SIN_COLA } from './offline-queue.service';
 import { TipoPendiente } from './offline-store';
 
@@ -36,7 +36,7 @@ export function tipoEnCola(metodo: string, ruta: string): TipoPendiente | null {
  */
 export const ESPERA_REGISTRO_MS = 20_000;
 
-// Las consultas que no se copian al dispositivo están en interceptors/rutas-sin-copia.ts
+// Las consultas que no se copian al dispositivo están en interceptors/uncached-routes.ts
 
 const sinRed = (e: unknown) => e instanceof HttpErrorResponse && e.status === 0;
 

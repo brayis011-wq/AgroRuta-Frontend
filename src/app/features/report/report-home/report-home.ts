@@ -15,7 +15,7 @@ import {
   ReportService,
   CLAVES_PERIODO,
   ClavePeriodo,
-} from '../../../core/services/report.service';
+} from '../../../core/data/report.service';
 import { ReportBase } from '../report-base';
 
 type Tab = ParteReporte | 'fieldbook';

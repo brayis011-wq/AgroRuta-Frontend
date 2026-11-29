@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PayrollReport, ReportService } from '../../../core/services/report.service';
+import { PayrollReport, ReportService } from '../../../core/data/report.service';
 import { ReportBase } from '../report-base';
 import { tablaNomina } from '../report-csv';
 import {

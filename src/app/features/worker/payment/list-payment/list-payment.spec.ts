@@ -8,7 +8,7 @@ import {
   PagoService,
   NominaService,
   TrabajadorService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 
 const mockPagos = [
   { id: 1, trabajadorNombre: 'Juan', monto: 500000, nominaId: 10, metodoPago: 'EFECTIVO' },

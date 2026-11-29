@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, forkJoin, of, catchError, map, switchMap } from 'rxjs';
-import { CultivoService } from '../../../core/services/crop.service';
+import { CultivoService } from '../../../core/data/crop.service';
 import { FincaActivaService } from '../../../core/services/active-farm.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { formatoNumero, localeDe } from '../../../shared/format';

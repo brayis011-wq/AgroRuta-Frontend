@@ -19,7 +19,7 @@ import {
   JornalService,
   LaborService,
   Planilla,
-} from '../../../core/services/worker.service';
+} from '../../../core/data/worker.service';
 import { Labor } from '../../../core/models/worker.model';
 import { UltimoUsadoService } from '../../../core/services/last-used.service';
 import { AvisosService } from '../../../core/services/toast.service';

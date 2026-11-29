@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { tablaCostos, tablaCultivos, tablaNomina, tablaRentabilidad } from './report-csv';
-import { CropDetail } from '../../core/services/report.service';
+import { CropDetail } from '../../core/data/report.service';
 import { RentabilidadLote } from './profitability/profitability-calc';
 
 const t = (clave: string) => clave.split('.').pop()!;

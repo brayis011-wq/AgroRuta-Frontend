@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { AdminResumenComponent } from './admin-summary';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 
 describe('AdminResumenComponent', () => {
   let fixture: ComponentFixture<AdminResumenComponent>;

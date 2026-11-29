@@ -8,7 +8,7 @@ import {
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AgriculturalInputService } from '../../../core/services/agricultural-input.service';
+import { AgriculturalInputService } from '../../../core/data/agricultural-input.service';
 import { LanguageService } from '../../../core/services/language.service';
 import {
   AgriculturalInput,

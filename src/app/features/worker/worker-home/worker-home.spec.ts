@@ -9,7 +9,7 @@ import {
   CargoService,
   NominaService,
   PagoService,
-} from '../../../core/services/worker.service';
+} from '../../../core/data/worker.service';
 import { vi } from 'vitest';
 
 const mkTrabajador = (overrides = {}): any => ({

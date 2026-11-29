@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ReportService } from '../../../core/services/report.service';
+import { ReportService } from '../../../core/data/report.service';
 import { FincaActivaService } from '../../../core/services/active-farm.service';
 import { ReportBase } from '../report-base';
 

@@ -8,7 +8,7 @@ import {
   NominaService,
   TrabajadorService,
   PagoService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { vi } from 'vitest';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 

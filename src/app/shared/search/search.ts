@@ -14,8 +14,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { FincaActivaService } from '../../core/services/active-farm.service';
 import { RecientesService } from '../../core/services/recent.service';
-import { TrabajadorService } from '../../core/services/worker.service';
-import { CultivoService } from '../../core/services/crop.service';
+import { TrabajadorService } from '../../core/data/worker.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { Trabajador } from '../../core/models/worker.model';
 import { Lote, Siembra, nombreCultivo } from '../../core/models/crop.model';
 

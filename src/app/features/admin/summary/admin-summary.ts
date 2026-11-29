@@ -8,7 +8,7 @@ import {
 
 import { RouterModule } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { AgricultorAdmin, ResumenAdmin, UsuarioAdmin } from '../../../core/models/admin.model';
 import { catchError, of } from 'rxjs';

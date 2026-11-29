@@ -1,8 +1,6 @@
+import { formatoNumero } from '../../../../shared/format';
 import { PrecargarDirective } from '../../../../shared/prefetch.directive';
-import {
-  SiembraActiva,
-  SiembrasActivasService,
-} from '../../../../core/services/active-plantings.service';
+import { SiembraActiva, SiembrasActivasService } from '../../data/active-plantings.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +16,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ContarDirective } from '../../../../shared/count-up.directive';
 import { Subscription, forkJoin, of, catchError } from 'rxjs';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { Finca, Lote, nombreCultivo } from '../../../../core/models/crop.model';
@@ -302,10 +300,7 @@ export class ListaFincasComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly comoDec = (valor: number) => this.fmtDec(valor);
 
   fmtDec(valor: number): string {
-    return new Intl.NumberFormat(this.lang.current(), {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
-    }).format(valor);
+    return formatoNumero(valor, this.lang.current(), 1);
   }
 
   // ── Interacción tarjeta ↔ mapa ───────────────────────────────

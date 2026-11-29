@@ -1,4 +1,4 @@
-import { CasillaPlanilla, FilaPlanilla } from '../../../core/services/worker.service';
+import { CasillaPlanilla, FilaPlanilla } from '../../../core/data/worker.service';
 import {
   diasDeSemana,
   indexar,

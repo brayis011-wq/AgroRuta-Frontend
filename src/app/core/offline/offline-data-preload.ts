@@ -1,11 +1,11 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import { AuthService } from '../services/auth.service';
-import { CultivoService } from '../services/crop.service';
-import { JornalService, LaborService, TrabajadorService } from '../services/worker.service';
-import { InventarioService } from '../services/inventory.service';
-import { AgriculturalInputService } from '../services/agricultural-input.service';
-import { VentasService } from '../services/finance.service';
+import { CultivoService } from '../data/crop.service';
+import { JornalService, LaborService, TrabajadorService } from '../data/worker.service';
+import { InventarioService } from '../data/inventory.service';
+import { AgriculturalInputService } from '../data/agricultural-input.service';
+import { VentasService } from '../data/finance.service';
 import { ColaSinConexionService } from './offline-queue.service';
 
 /** Cada cuánto se vuelven a descargar los datos para trabajar sin señal */

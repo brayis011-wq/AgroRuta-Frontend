@@ -17,7 +17,7 @@ import { Observable, forkJoin, of } from 'rxjs';
 import { catchError, map, shareReplay, switchMap } from 'rxjs/operators';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
-import { CultivoService } from '../../core/services/crop.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { LanguageService } from '../../core/services/language.service';
 import { FincaActivaService } from '../../core/services/active-farm.service';
 import {
@@ -25,8 +25,8 @@ import {
   NominaService,
   PagoService,
   TrabajadorService,
-} from '../../core/services/worker.service';
-import { InventarioService } from '../../core/services/inventory.service';
+} from '../../core/data/worker.service';
+import { InventarioService } from '../../core/data/inventory.service';
 import { PagosDelMes, ResumenNominas, Trabajador } from '../../core/models/worker.model';
 import { EventoCalendario, Finca, Lote, Siembra } from '../../core/models/crop.model';
 import {
@@ -40,7 +40,7 @@ import {
 import { WeatherAdviceComponent } from '../weather/weather-advice/weather-advice';
 import { formatoPesos, formatoNumero } from '../../shared/format';
 import { consejoFumigacion, iconoClima, municipio } from '../../shared/weather';
-import { WeatherService } from '../../core/services/weather.service';
+import { WeatherService } from '../../core/data/weather.service';
 import { Weather } from '../../core/models/weather.model';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ContarDirective } from '../../shared/count-up.directive';

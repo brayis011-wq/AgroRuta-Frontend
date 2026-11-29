@@ -3,8 +3,8 @@ import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ChangeDetectorRef } from '@angular/core';
 import { RegistrarCosecha } from './log-harvest';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { TrabajadorService } from '../../../../core/services/worker.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { TrabajadorService } from '../../../../core/data/worker.service';
 
 describe('RegistrarCosecha', () => {
   let component: RegistrarCosecha;

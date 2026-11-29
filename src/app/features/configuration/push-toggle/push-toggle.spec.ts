@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { PushToggleComponent } from './push-toggle';
-import { AvisosPushService } from '../../../core/services/push.service';
+import { AvisosPushService } from '../data/push.service';
 
 describe('PushToggleComponent', () => {
   const push = { estado: vi.fn(), activar: vi.fn(), desactivar: vi.fn(), probar: vi.fn() };

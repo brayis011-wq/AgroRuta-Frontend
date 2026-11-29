@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { FincaActivaService } from './active-farm.service';
-import { CultivoService } from './crop.service';
+import { CultivoService } from '../data/crop.service';
 import { AuthService } from './auth.service';
 
 describe('FincaActivaService', () => {

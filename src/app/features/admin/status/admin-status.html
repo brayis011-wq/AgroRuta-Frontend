@@ -1,0 +1,222 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ 'admin.badge' | translate }}</p>
+      <h1 class="page-title">{{ 'admin.status.title' | translate }}</h1>
+      <p class="page-sub">{{ 'admin.status.subtitle' | translate }}</p>
+    </div>
+    <button type="button" class="btn btn-ghost" (click)="cargar()" [disabled]="cargando()">
+      <i class="ti ti-refresh" aria-hidden="true"></i>{{ 'admin.status.refresh' | translate }}
+    </button>
+  </header>
+
+  @if (cargando() && !estado()) {
+    <div class="card estado">{{ 'common.loading' | translate }}</div>
+  } @else if (error()) {
+    <div class="banner error">
+      <span>{{ 'admin.status.errors.load' | translate }}</span>
+      <button type="button" class="btn btn-sm btn-ghost" (click)="cargar()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </div>
+  } @else if (estado(); as e) {
+    <div class="tarjetas">
+      <!-- Copias -->
+      <div class="card tarjeta-estado">
+        <h2>
+          <i class="ti ti-database" aria-hidden="true"></i
+          >{{ 'admin.status.backups.title' | translate }}
+        </h2>
+        @if (e.copias; as c) {
+          @if (c.cantidad) {
+            <span class="senal ok">{{
+              'admin.status.backups.last' | translate: { date: fechaHora(c.ultimaEn) }
+            }}</span>
+            <p class="suave">
+              {{
+                'admin.status.backups.count'
+                  | translate: { count: c.cantidad, size: tamano(c.ultimaBytes) }
+              }}
+            </p>
+          } @else {
+            <span class="senal alerta">{{ 'admin.status.backups.none' | translate }}</span>
+          }
+        } @else {
+          <span class="senal">{{ 'admin.status.noData' | translate }}</span>
+        }
+        <a class="link" routerLink="../backups">{{ 'admin.status.backups.open' | translate }}</a>
+      </div>
+
+      <!-- Precios SIPSA -->
+      <div class="card tarjeta-estado">
+        <h2>
+          <i class="ti ti-coin" aria-hidden="true"></i>{{ 'admin.status.prices.title' | translate }}
+        </h2>
+        @if (e.precios; as p) {
+          @if (p.actualizando) {
+            <span class="senal alerta">{{ 'admin.status.prices.updating' | translate }}</span>
+          } @else if (p.hayPrecios) {
+            <span class="senal ok">{{
+              'admin.status.prices.week' | translate: { date: fecha(p.ultimaSemana) }
+            }}</span>
+          } @else {
+            <span class="senal alerta">{{ 'admin.status.prices.none' | translate }}</span>
+          }
+          @if (p.actualizadoEn) {
+            <p class="suave">
+              {{ 'admin.status.prices.updated' | translate: { date: fechaHora(p.actualizadoEn) } }}
+            </p>
+          }
+          @if (p.ultimoError) {
+            <p class="suave">
+              {{ 'admin.status.prices.error' | translate: { error: p.ultimoError } }}
+            </p>
+          }
+        } @else {
+          <span class="senal">{{ 'admin.status.noData' | translate }}</span>
+        }
+      </div>
+
+      <!-- Servicios externos -->
+      <div class="card tarjeta-estado">
+        <h2>
+          <i class="ti ti-plug-connected" aria-hidden="true"></i
+          >{{ 'admin.status.services.title' | translate }}
+        </h2>
+        <p>
+          {{ 'admin.status.services.mail' | translate }}:
+          <span
+            class="senal"
+            [class.ok]="e.servicios.correo"
+            [class.alerta]="!e.servicios.correo"
+            >{{
+              (e.servicios.correo
+                ? 'admin.status.services.ok'
+                : 'admin.status.services.mailMissing'
+              ) | translate
+            }}</span
+          >
+        </p>
+        <p>
+          {{ 'admin.status.services.weather' | translate }}:
+          <span class="senal" [class.ok]="e.servicios.clima" [class.mal]="!e.servicios.clima">{{
+            (e.servicios.clima ? 'admin.status.services.ok' : 'admin.status.services.weatherDown')
+              | translate
+          }}</span>
+        </p>
+      </div>
+
+      <!-- Servidor -->
+      <div class="card tarjeta-estado">
+        <h2>
+          <i class="ti ti-server" aria-hidden="true"></i
+          >{{ 'admin.status.server.title' | translate }}
+        </h2>
+        @if (e.servidor; as s) {
+          <p>{{ 'admin.status.server.db' | translate: { version: s.versionBaseDatos ?? '—' } }}</p>
+          <p class="suave">
+            {{ 'admin.status.server.since' | translate: { date: fechaHora(s.arrancoEn) } }}
+          </p>
+          <p class="suave">
+            {{
+              'admin.status.server.memory'
+                | translate: { used: num(s.memoriaUsadaMb), max: num(s.memoriaMaximaMb) }
+            }}
+          </p>
+        } @else {
+          <span class="senal">{{ 'admin.status.noData' | translate }}</span>
+        }
+        @if (e.cuentasBloqueadas) {
+          <span class="senal alerta">{{
+            'admin.status.locked' | translate: { count: e.cuentasBloqueadas }
+          }}</span>
+          <a class="link" routerLink="../users">{{ 'admin.status.seeUsers' | translate }}</a>
+        } @else {
+          <span class="senal ok">{{ 'admin.status.noLocked' | translate }}</span>
+        }
+      </div>
+    </div>
+
+    <!-- Diagnóstico con IA y sus límites -->
+    <div class="card separado">
+      <div class="card-head">
+        <h2 class="card-title">
+          <i class="ti ti-stethoscope" aria-hidden="true"></i>
+          {{ 'admin.status.ai.title' | translate }}
+        </h2>
+      </div>
+      <div class="cuerpo">
+        @if (e.diagnostico; as d) {
+          @if (!d.disponible) {
+            <p class="senal alerta">{{ 'admin.status.ai.off' | translate }}</p>
+          }
+          <p>
+            <span
+              class="senal"
+              [class.ok]="d.usadosHoy < d.totalDia"
+              [class.alerta]="d.usadosHoy >= d.totalDia"
+              >{{
+                'admin.status.ai.used' | translate: { used: d.usadosHoy, total: d.totalDia }
+              }}</span
+            >
+            <span class="nota">
+              ·
+              {{
+                (d.personalizados ? 'admin.status.ai.custom' : 'admin.status.ai.fromServer')
+                  | translate
+              }}</span
+            >
+          </p>
+          <form class="campos separado" (ngSubmit)="guardarLimites()">
+            <label class="campo"
+              >{{ 'admin.status.ai.perPerson' | translate }}
+              <input
+                class="input"
+                name="porPersona"
+                type="number"
+                min="0"
+                max="5000"
+                step="1"
+                [(ngModel)]="porPersona"
+              />
+            </label>
+            <label class="campo"
+              >{{ 'admin.status.ai.total' | translate }}
+              <input
+                class="input"
+                name="totalDia"
+                type="number"
+                min="0"
+                max="5000"
+                step="1"
+                [(ngModel)]="totalDia"
+              />
+            </label>
+            <div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="guardando() || !limitesValidos()"
+              >
+                {{ (guardando() ? 'common.saving' : 'admin.status.ai.save') | translate }}
+              </button>
+            </div>
+          </form>
+          @if (aviso(); as a) {
+            <p
+              class="nota"
+              [class.senal]="true"
+              [class.ok]="a.tipo === 'ok'"
+              [class.mal]="a.tipo === 'error'"
+              role="status"
+            >
+              {{ a.clave | translate }}
+            </p>
+          }
+        } @else {
+          <span class="senal">{{ 'admin.status.noData' | translate }}</span>
+        }
+      </div>
+    </div>
+  }
+</section>

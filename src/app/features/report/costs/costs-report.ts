@@ -11,8 +11,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { forkJoin, of, catchError } from 'rxjs';
-import { ReportService } from '../../../core/services/report.service';
-import { CultivoService } from '../../../core/services/crop.service';
+import { ReportService } from '../../../core/data/report.service';
+import { CultivoService } from '../../../core/data/crop.service';
 import { CostosSiembraComponent } from '../../crop/planting/costs/costs';
 import { ReportBase } from '../report-base';
 import { tablaCostos } from '../report-csv';

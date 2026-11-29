@@ -4,14 +4,14 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ConfigurationPageComponent } from './configuration-page';
-import { ProfileService } from '../../../../core/services/profile.service';
-import { NotificacionesService } from '../../../../core/services/notifications.service';
+import { ProfileService } from '../../../../core/data/profile.service';
+import { NotificacionesService } from '../../data/notifications.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { FincaActivaService } from '../../../../core/services/active-farm.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { TemaService } from '../../../../core/services/theme.service';
-import { SeguridadService } from '../../../../core/services/security.service';
-import { AvisosPushService } from '../../../../core/services/push.service';
+import { SeguridadService } from '../../data/security.service';
+import { AvisosPushService } from '../../data/push.service';
 
 describe('ConfigurationPageComponent — correos', () => {
   const notificaciones = { obtener: vi.fn(), guardar: vi.fn() };

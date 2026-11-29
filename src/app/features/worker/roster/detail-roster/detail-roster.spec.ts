@@ -4,7 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { DetalleNominaComponent } from './detail-roster';
-import { NominaService, PagoService } from '../../../../core/services/worker.service';
+import { NominaService, PagoService } from '../../../../core/data/worker.service';
 import { vi } from 'vitest';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 

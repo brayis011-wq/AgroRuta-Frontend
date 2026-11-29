@@ -10,8 +10,8 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CampoService, PreciosService } from '../../../../core/services/finance.service';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CampoService, PreciosService } from '../../../../core/data/finance.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { CostosSiembra } from '../../../../core/models/crop.model';
 import { PrecioCultivo, Presupuesto } from '../../../../core/models/finance.model';
 import { AvisosService } from '../../../../core/services/toast.service';

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { PayrollReportComponent } from './payroll-report';
-import { ReportService } from '../../../core/services/report.service';
+import { ReportService } from '../../../core/data/report.service';
 
 describe('PayrollReportComponent', () => {
   let svc: any;

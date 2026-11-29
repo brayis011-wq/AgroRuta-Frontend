@@ -14,8 +14,8 @@ import {
 } from 'rxjs';
 import { DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { PreciosService } from '../../../core/services/finance.service';
-import { JornalService } from '../../../core/services/worker.service';
+import { PreciosService } from '../../../core/data/finance.service';
+import { JornalService } from '../../../core/data/worker.service';
 import { EstadoPrecios, PrecioCultivo, PrecioReferencia } from '../../../core/models/finance.model';
 import { AvisosService } from '../../../core/services/toast.service';
 import { FechaPipe, PesosPipe } from '../../../shared/format.pipe';

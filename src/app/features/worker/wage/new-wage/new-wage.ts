@@ -23,7 +23,7 @@ import {
   CultivoDisponible,
   TrabajadorService,
   LaborService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { Trabajador, Labor } from '../../../../core/models/worker.model';
 import { mensajeDeError } from '../../../../shared/error-message';
 

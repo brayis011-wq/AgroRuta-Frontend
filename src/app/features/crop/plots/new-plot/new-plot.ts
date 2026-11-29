@@ -1,3 +1,4 @@
+import { formatoNumeroHasta } from '../../../../shared/format';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,12 +16,12 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
 import { Subscription, catchError, map, of, switchMap } from 'rxjs';
 import { Finca } from '../../../../core/models/crop.model';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { aplicarTextosDibujo } from '../../../../shared/leaflet-draw-i18n';
 import * as L from 'leaflet';
 import 'leaflet-draw';
-import { GeocodingService } from '../../../../core/services/geocoding.service';
+import { GeocodingService } from '../../data/geocoding.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -74,10 +75,7 @@ export class NuevoLoteComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /** Número con hasta 2 decimales según el idioma activo */
   fmtArea(v: number): string {
-    return new Intl.NumberFormat(this.lang.current(), {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2,
-    }).format(v);
+    return formatoNumeroHasta(v, this.lang.current(), 2);
   }
 
   ngOnInit(): void {

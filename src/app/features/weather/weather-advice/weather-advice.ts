@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { WeatherService } from '../../../core/services/weather.service';
+import { WeatherService } from '../../../core/data/weather.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ConsejoClima } from '../../../core/models/weather.model';
 import { TextoConsejo, ahoraEnColombia, textoConsejo } from './advice-text';

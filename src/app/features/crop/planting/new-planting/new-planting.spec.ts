@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { NuevaSiembraComponent } from './new-planting';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { CatalogoCultivoService } from '../../../../core/services/crop-catalog.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { CatalogoCultivoService } from '../../../../core/data/crop-catalog.service';
 
 const v = (id: number, nombre: string, tipoCultivoId: number, tipo: string) => ({
   id,

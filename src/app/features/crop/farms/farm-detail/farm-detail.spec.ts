@@ -7,7 +7,7 @@ import { Finca, Lote } from '../../../../core/models/crop.model';
 import { FincaActivaService } from '../../../../core/services/active-farm.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 
 describe('DetalleFincaComponent', () => {
   let component: DetalleFincaComponent;

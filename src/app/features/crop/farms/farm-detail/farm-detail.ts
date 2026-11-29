@@ -21,7 +21,7 @@ import { formatoNumero } from '../../../../shared/format';
 import { escaparHtml } from '../../../../shared/html';
 import { colorEstadoLote } from '../../lot-map';
 import { progresoCiclo } from '../../planting/stage-cycle/stage-cycle.logic';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import {
   EstadoLote,
   Finca,

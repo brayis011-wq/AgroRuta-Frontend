@@ -1,3 +1,4 @@
+import { formatoPesos } from '../../../../shared/format';
 import { UltimoUsadoService } from '../../../../core/services/last-used.service';
 import { SiguienteCampoDirective } from '../../../../shared/next-field.directive';
 // src/app/features/crop/planting/log-spraying/log-spraying.ts
@@ -21,13 +22,13 @@ import { Subject, debounceTime, forkJoin, switchMap, of, takeUntil, catchError }
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { AgriculturalInputService } from '../../../../core/services/agricultural-input.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { AgriculturalInputService } from '../../../../core/data/agricultural-input.service';
 import {
   AgriculturalInput,
   MeasurementUnit,
 } from '../../../../core/models/agricultural-input.model';
-import { InventarioService } from '../../../../core/services/inventory.service';
+import { InventarioService } from '../../../../core/data/inventory.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import {
   CostoEstimado,
@@ -462,11 +463,7 @@ export class RegistrarFumigacion implements OnInit, OnDestroy {
   }
 
   pesos(v: number): string {
-    return new Intl.NumberFormat(this.locale(), {
-      style: 'currency',
-      currency: 'COP',
-      maximumFractionDigits: 0,
-    }).format(v);
+    return formatoPesos(v, this.lang.current());
   }
 
   private locale(): string {

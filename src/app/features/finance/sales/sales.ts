@@ -12,11 +12,11 @@ import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subject, catchError, debounceTime, forkJoin, of, switchMap } from 'rxjs';
-import { PreciosService, VentasService } from '../../../core/services/finance.service';
+import { PreciosService, VentasService } from '../../../core/data/finance.service';
 import { KilosEnBodega, PrecioCultivo } from '../../../core/models/finance.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CultivoDisponible, JornalService } from '../../../core/services/worker.service';
-import { CultivoService } from '../../../core/services/crop.service';
+import { CultivoDisponible, JornalService } from '../../../core/data/worker.service';
+import { CultivoService } from '../../../core/data/crop.service';
 import { quedanPorCosecha } from '../../../shared/harvest-stock';
 
 /** Una cosecha de la siembra elegida con lo que queda de ella, para armar la venta */
@@ -40,8 +40,11 @@ import { AvisosService } from '../../../core/services/toast.service';
 import { FechaPipe, PesosPipe } from '../../../shared/format.pipe';
 import { esPendiente } from '../../../core/offline/offline-queue.service';
 import { mensajeDeError } from '../../../shared/error-message';
+import { AbonoNuevo, CobroVentaComponent } from './sales-payment';
+import { BodegaVentasComponent } from './sales-stock';
 import {
   diasVencida as diasDeVencida,
+  nombreBodega,
   kilosQueQuedan,
   pasaDeLoQueQueda as excedeLoQueQueda,
   sumarPorCalidad,
@@ -71,7 +74,15 @@ const hoyIso = () => new Date().toLocaleDateString('en-CA');
 @Component({
   selector: 'app-ventas',
   standalone: true,
-  imports: [FormsModule, TranslatePipe, PesosPipe, FechaPipe, DecimalPipe],
+  imports: [
+    FormsModule,
+    TranslatePipe,
+    PesosPipe,
+    FechaPipe,
+    DecimalPipe,
+    CobroVentaComponent,
+    BodegaVentasComponent,
+  ],
   templateUrl: './sales.html',
   styleUrls: [
     '../../crop/crop-ui.css',
@@ -209,10 +220,6 @@ export class VentasComponent implements OnInit {
   });
 
   /** Siembras que vendieron más de lo cosechado (ventas anotadas antes de registrar la cosecha) */
-  readonly sobrevendidas = computed(() =>
-    this.bodega().filter((k) => (k.kgSinCosecha ?? 0) > 0.004),
-  );
-
   /** Lo que se llenó solo al elegir la siembra: si la persona no lo cambió, se reemplaza al elegir otra */
   private auto = { producto: '', kg: null as number | null };
 
@@ -220,12 +227,6 @@ export class VentasComponent implements OnInit {
   readonly cobrando = signal<Venta | null>(null);
   readonly guardando = signal(false);
   readonly errorPanel = signal<string | null>(null);
-  abono = {
-    fecha: hoyIso(),
-    monto: null as number | null,
-    metodo: 'EFECTIVO' as MetodoCobro,
-    observaciones: '',
-  };
   readonly metodos: MetodoCobro[] = ['EFECTIVO', 'TRANSFERENCIA', 'CHEQUE'];
   readonly hoy = hoyIso();
 
@@ -402,9 +403,7 @@ export class VentasComponent implements OnInit {
     return excedeLoQueQueda(f.cantidadKg, quedan, mismaSiembra ?? null);
   }
 
-  nombreBodega(k: KilosEnBodega): string {
-    return [k.cultivo, k.variedad].filter(Boolean).join(' ') || k.lote;
-  }
+  readonly nombreBodega = nombreBodega;
 
   nueva(): void {
     this.errorPanel.set(null);
@@ -554,47 +553,34 @@ export class VentasComponent implements OnInit {
 
   cobrar(v: Venta): void {
     this.errorPanel.set(null);
-    this.abono = { fecha: this.hoy, monto: v.saldo || null, metodo: 'EFECTIVO', observaciones: '' };
     this.ventas
       .obtener(v.id)
       .subscribe({ next: (c) => this.cobrando.set(c), error: () => this.cobrando.set(v) });
   }
 
-  registrarAbono(): void {
+  registrarAbono(datos: AbonoNuevo): void {
     const v = this.cobrando();
-    if (!v || !this.abono.monto || this.abono.monto <= 0) return;
+    if (!v) return;
     this.guardando.set(true);
-    this.ventas
-      .abonar(v.id, {
-        ...this.abono,
-        monto: Number(this.abono.monto),
-        observaciones: this.abono.observaciones || null,
-      })
-      .subscribe({
-        next: (act) => {
-          this.guardando.set(false);
-          // Sin señal el abono quedó en el teléfono: no hay saldo nuevo que mostrar todavía
-          if (esPendiente(act)) {
-            this.cobrando.set(null);
-            this.avisos.exito('ventas.paymentSaved');
-            return;
-          }
-          this.cobrando.set(act);
-          this.abono = {
-            fecha: this.hoy,
-            monto: act.saldo || null,
-            metodo: this.abono.metodo,
-            observaciones: '',
-          };
-          this.avisos.exito(act.saldo > 0 ? 'ventas.paymentSaved' : 'ventas.paidInFull');
-          if (act.saldo <= 0) this.cobrando.set(null);
-          this.cargar();
-        },
-        error: (e) => {
-          this.guardando.set(false);
-          this.errorPanel.set(mensajeDeError(e, 'ventas.errors.payment'));
-        },
-      });
+    this.ventas.abonar(v.id, datos).subscribe({
+      next: (act) => {
+        this.guardando.set(false);
+        // Sin señal el abono quedó en el teléfono: no hay saldo nuevo que mostrar todavía
+        if (esPendiente(act)) {
+          this.cobrando.set(null);
+          this.avisos.exito('ventas.paymentSaved');
+          return;
+        }
+        this.cobrando.set(act);
+        this.avisos.exito(act.saldo > 0 ? 'ventas.paymentSaved' : 'ventas.paidInFull');
+        if (act.saldo <= 0) this.cobrando.set(null);
+        this.cargar();
+      },
+      error: (e) => {
+        this.guardando.set(false);
+        this.errorPanel.set(mensajeDeError(e, 'ventas.errors.payment'));
+      },
+    });
   }
 
   async quitarAbono(v: Venta, a: Venta['abonos'][number]): Promise<void> {

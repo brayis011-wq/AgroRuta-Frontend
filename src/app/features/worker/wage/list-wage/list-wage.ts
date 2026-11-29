@@ -24,7 +24,7 @@ import {
   TrabajadorService,
   NominaService,
   NominaRequest,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { Jornal, Trabajador, Nomina, ResumenJornales } from '../../../../core/models/worker.model';
 import { iniciales as inicialesDe } from '../../../../shared/iniciales';
 import { FlujoPagoComponent } from '../../pay-flow/pay-flow';

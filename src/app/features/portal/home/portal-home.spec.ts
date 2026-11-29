@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { PortalInicioComponent } from './portal-home';
-import { PortalService } from '../../../core/services/portal.service';
+import { PortalService } from '../data/portal.service';
 
 describe('PortalInicioComponent', () => {
   let fixture: ComponentFixture<PortalInicioComponent>;

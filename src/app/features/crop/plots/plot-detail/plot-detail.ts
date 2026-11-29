@@ -1,6 +1,6 @@
 import { PrecargarDirective } from '../../../../shared/prefetch.directive';
 import { AnteriorSiguienteComponent, Vecino } from '../../../../shared/prev-next/prev-next';
-import { ordenar, vecinos } from '../../../../core/services/active-plantings.service';
+import { ordenar, vecinos } from '../../data/active-plantings.service';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -17,7 +17,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MigasCultivoComponent } from '../../../../shared/breadcrumbs/crop-breadcrumbs';
 import { defer, forkJoin, of, catchError, Subscription } from 'rxjs';
 import * as L from 'leaflet';
-import { CultivoService } from '../../../../core/services/crop.service';
+import { CultivoService } from '../../../../core/data/crop.service';
 import { LanguageService } from '../../../../core/services/language.service';
 import { FincaActivaService } from '../../../../core/services/active-farm.service';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';

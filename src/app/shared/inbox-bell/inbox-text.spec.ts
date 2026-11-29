@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AvisoBandeja } from '../../core/services/inbox.service';
+import { AvisoBandeja } from './inbox.service';
 import { haceCuanto, textoAviso } from './inbox-text';
 
 /** Traducción de prueba: devuelve la clave con sus parámetros, para ver qué se pidió */
@@ -80,6 +80,15 @@ describe('textoAviso', () => {
     expect(textoAviso(a, t, 'en').cuerpo).toBe(
       'inbox.summary.alertas {"count":2} · inbox.summary.insumos {"count":1}',
     );
+  });
+
+  it('un anuncio del administrador se muestra tal cual lo escribió, con su ícono', () => {
+    expect(textoAviso(aviso({ tipo: 'ANUNCIO' }), t, 'en')).toMatchObject({
+      titulo: 'Título del servidor',
+      cuerpo: 'Cuerpo del servidor',
+      icono: 'ti-speakerphone',
+      tono: 'azul',
+    });
   });
 
   it('un tipo desconocido muestra el texto que guardó el servidor', () => {

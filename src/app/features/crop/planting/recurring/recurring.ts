@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { CampoService } from '../../../../core/services/finance.service';
+import { CampoService } from '../../../../core/data/finance.service';
 import {
   LaborProgramada,
   TIPOS_PROGRAMABLES,

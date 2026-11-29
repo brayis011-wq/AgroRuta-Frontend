@@ -1,11 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import {
-  EstadoDosPasos,
-  PreparacionDosPasos,
-  SeguridadService,
-} from '../../../core/services/security.service';
+import { EstadoDosPasos, PreparacionDosPasos, SeguridadService } from '../data/security.service';
 
 /** inicio: resumen · clave: pide la contraseña · qr: enlaza la app · codigos: los de respaldo · quitar: desactiva */
 type Paso = 'inicio' | 'clave' | 'qr' | 'codigos' | 'quitar';

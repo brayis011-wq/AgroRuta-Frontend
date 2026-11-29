@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { CultivoService } from './crop.service';
+import { CultivoService } from '../data/crop.service';
 import { AuthService } from './auth.service';
 import { Finca, Lote } from '../models/crop.model';
 

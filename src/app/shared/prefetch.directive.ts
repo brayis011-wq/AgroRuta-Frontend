@@ -1,6 +1,6 @@
 import { Directive, HostListener, inject, input } from '@angular/core';
 import { Observable, catchError, forkJoin, of } from 'rxjs';
-import { CultivoService } from '../core/services/crop.service';
+import { CultivoService } from '../core/data/crop.service';
 
 /** A qué apunta el enlace: se piden de antemano los mismos datos que pide esa pantalla al abrirse */
 export interface Precarga {

@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
-import { CultivoService } from '../../core/services/crop.service';
+import { CultivoService } from '../../core/data/crop.service';
 import { MigasCultivoComponent, armarMigas } from './crop-breadcrumbs';
 
 const sinIds = { finca: null, lote: null, siembra: null };

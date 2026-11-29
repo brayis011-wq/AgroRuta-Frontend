@@ -2,7 +2,7 @@ import { HttpContextToken, HttpEvent, HttpInterceptorFn, HttpResponse } from '@a
 import { Observable, filter, finalize, map, of, share, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { esNuestraApi } from './api-url';
-import { SIN_COPIA_EN_MEMORIA, sinCopia } from './rutas-sin-copia';
+import { SIN_COPIA_EN_MEMORIA, sinCopia } from './uncached-routes';
 
 /** Para una consulta que siempre debe ir al servidor: `context: new HttpContext().set(SIN_CACHE, true)` */
 export const SIN_CACHE = new HttpContextToken<boolean>(() => false);
@@ -11,7 +11,7 @@ export const SIN_CACHE = new HttpContextToken<boolean>(() => false);
 export const VIDA_CACHE_MS = 10_000;
 const MAXIMO = 150;
 
-// Sesión, seguridad, configuración y administración siempre se consultan de nuevo (lista en rutas-sin-copia.ts)
+// Sesión, seguridad, configuración y administración siempre se consultan de nuevo (lista en uncached-routes.ts)
 
 interface Copia {
   hasta: number;

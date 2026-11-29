@@ -17,7 +17,7 @@ import {
   TrabajadorService,
   NominaRequest,
   PagoService,
-} from '../../../../core/services/worker.service';
+} from '../../../../core/data/worker.service';
 import { AvisosService } from '../../../../core/services/toast.service';
 import { semanaActual, semanaAnterior, semanaParaPagar } from './semana';
 import { Nomina, ResumenNominas, Trabajador } from '../../../../core/models/worker.model';

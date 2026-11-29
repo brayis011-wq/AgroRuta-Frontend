@@ -38,3 +38,30 @@ export function formatoFecha(valor: string | null | undefined, lang: string): st
     year: 'numeric',
   }).format(fecha);
 }
+
+/** Número con hasta `maxDecimales` (y al menos `minDecimales`) según el idioma activo */
+export function formatoNumeroHasta(
+  valor: number | null | undefined,
+  lang: string,
+  maxDecimales: number,
+  minDecimales = 0,
+): string {
+  return new Intl.NumberFormat(localeDe(lang), {
+    minimumFractionDigits: minDecimales,
+    maximumFractionDigits: maxDecimales,
+  }).format(valor ?? 0);
+}
+
+/** "28 nov 2026, 9:15 p. m." según el idioma activo; '—' si no hay fecha */
+export function formatoFechaHora(valor: string | null | undefined, lang: string): string {
+  if (!valor) return '—';
+  const fecha = new Date(valor);
+  if (Number.isNaN(fecha.getTime())) return '—';
+  return new Intl.DateTimeFormat(localeDe(lang), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(fecha);
+}

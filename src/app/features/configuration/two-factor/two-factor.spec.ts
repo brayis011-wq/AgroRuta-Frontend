@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { TwoFactorComponent } from './two-factor';
-import { SeguridadService } from '../../../core/services/security.service';
+import { SeguridadService } from '../data/security.service';
 
 describe('TwoFactorComponent', () => {
   const seguridad = { estado: vi.fn(), preparar: vi.fn(), activar: vi.fn(), desactivar: vi.fn() };

@@ -8,11 +8,18 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { AdminService } from '../../../core/services/admin.service';
+import { AdminService } from '../data/admin.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
-import { ROLES, RolUsuario, UsuarioAdmin } from '../../../core/models/admin.model';
-import { formatoFecha } from '../../../shared/format';
+import {
+  BloqueoLogin,
+  ROLES,
+  RolUsuario,
+  SesionUsuario,
+  UsuarioAdmin,
+} from '../../../core/models/admin.model';
+import { formatoFecha, formatoFechaHora } from '../../../shared/format';
+import { descargarCsv } from '../../../shared/csv';
 import { mensajeDeError } from '../../../shared/error-message';
 
 type FiltroEstado = 'todos' | 'activos' | 'inactivos';
@@ -35,6 +42,7 @@ interface AccionPendiente {
     '../../../shared/styles/panel-page.css',
     '../../../shared/styles/panel-page-2.css',
     './admin-users.css',
+    '../admin-tools.css',
   ],
 })
 export class AdminUsuariosComponent implements OnInit {
@@ -55,12 +63,23 @@ export class AdminUsuariosComponent implements OnInit {
   filtroRol: RolUsuario | '' = '';
   filtroEstado: FiltroEstado = 'todos';
 
+  /** Correos bloqueados por intentos fallidos de inicio de sesión */
+  bloqueadas: BloqueoLogin[] = [];
+  /** Panel "Más" de un usuario: sus sesiones y los enlaces por correo */
+  herramientas: {
+    usuario: UsuarioAdmin;
+    sesiones: SesionUsuario[] | null;
+    error: boolean;
+  } | null = null;
+  trabajando = false;
+
   pendiente: AccionPendiente | null = null;
   guardando = false;
   mensaje: { tipo: 'ok' | 'error'; texto: string } | null = null;
 
   ngOnInit(): void {
     this.cargar();
+    this.cargarBloqueadas();
   }
 
   cargar(): void {
@@ -155,5 +174,133 @@ export class AdminUsuariosComponent implements OnInit {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  // ── Cuentas bloqueadas ──
+
+  cargarBloqueadas(): void {
+    this.adminService.bloqueadas().subscribe({
+      next: (lista) => {
+        this.bloqueadas = lista;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  desbloquear(b: BloqueoLogin): void {
+    this.trabajando = true;
+    this.adminService.desbloquear(b.email).subscribe({
+      next: () => {
+        this.trabajando = false;
+        this.bloqueadas = this.bloqueadas.filter((x) => x.email !== b.email);
+        this.avisar('ok', this.translate.instant('admin.users.locked.done', { email: b.email }));
+      },
+      error: (err) => this.fallo(err),
+    });
+  }
+
+  hora(v: string): string {
+    return formatoFechaHora(v, this.lang.current());
+  }
+
+  // ── Panel de herramientas de un usuario ──
+
+  abrirHerramientas(u: UsuarioAdmin): void {
+    this.herramientas = { usuario: u, sesiones: null, error: false };
+    this.adminService.sesiones(u.id).subscribe({
+      next: (s) => {
+        if (this.herramientas?.usuario.id === u.id)
+          this.herramientas = { ...this.herramientas, sesiones: s };
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        if (this.herramientas?.usuario.id === u.id)
+          this.herramientas = { ...this.herramientas, error: true };
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  cerrarHerramientas(): void {
+    if (!this.trabajando) this.herramientas = null;
+  }
+
+  cerrarSesiones(u: UsuarioAdmin): void {
+    this.trabajando = true;
+    this.adminService.cerrarSesiones(u.id).subscribe({
+      next: (r) => {
+        this.trabajando = false;
+        if (this.herramientas) this.herramientas = { ...this.herramientas, sesiones: [] };
+        this.avisar(
+          'ok',
+          this.translate.instant('admin.users.tools.done.closed', {
+            count: r.cerradas,
+            name: u.nombre,
+          }),
+        );
+      },
+      error: (err) => this.fallo(err),
+    });
+  }
+
+  enviarRestablecimiento(u: UsuarioAdmin): void {
+    this.trabajando = true;
+    this.adminService.enviarRestablecimiento(u.id).subscribe({
+      next: (r) => {
+        this.trabajando = false;
+        this.avisar(
+          'ok',
+          this.translate.instant('admin.users.tools.done.reset', { email: r.email }),
+        );
+      },
+      error: (err) => this.fallo(err),
+    });
+  }
+
+  reenviarVerificacion(u: UsuarioAdmin): void {
+    this.trabajando = true;
+    this.adminService.reenviarVerificacion(u.id).subscribe({
+      next: (r) => {
+        this.trabajando = false;
+        this.avisar(
+          'ok',
+          this.translate.instant('admin.users.tools.done.verify', { email: r.email }),
+        );
+      },
+      error: (err) => this.fallo(err),
+    });
+  }
+
+  // ── CSV ──
+
+  exportarCsv(): void {
+    const t = (k: string) => this.translate.instant('admin.users.csv.' + k);
+    descargarCsv(
+      t('file'),
+      [t('name'), t('email'), t('role'), t('status'), t('verified'), t('phone'), t('since')],
+      this.filtrados.map((u) => [
+        u.nombre,
+        u.email,
+        this.translate.instant('enums.rol.' + u.rol),
+        this.translate.instant(u.activo ? 'admin.common.active' : 'admin.common.inactive'),
+        u.emailVerificado ? t('yes') : t('no'),
+        u.telefono,
+        u.fechaCreacion ? u.fechaCreacion.slice(0, 10) : null,
+      ]),
+      this.lang.current(),
+    );
+  }
+
+  private avisar(tipo: 'ok' | 'error', texto: string): void {
+    this.mensaje = { tipo, texto };
+    this.cdr.detectChanges();
+  }
+
+  private fallo(err: unknown): void {
+    this.trabajando = false;
+    this.avisar(
+      'error',
+      mensajeDeError(err, this.translate.instant('admin.users.tools.errors.action')),
+    );
   }
 }

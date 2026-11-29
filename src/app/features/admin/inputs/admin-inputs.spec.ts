@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { AdminInsumosComponent } from './admin-inputs';
-import { AgriculturalInputService } from '../../../core/services/agricultural-input.service';
+import { AgriculturalInputService } from '../../../core/data/agricultural-input.service';
 
 describe('AdminInsumosComponent', () => {
   let fixture: ComponentFixture<AdminInsumosComponent>;

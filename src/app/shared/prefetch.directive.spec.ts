@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
-import { CultivoService } from '../core/services/crop.service';
+import { CultivoService } from '../core/data/crop.service';
 import { PrecargarDirective, olvidarPrecargas } from './prefetch.directive';
 
 @Component({

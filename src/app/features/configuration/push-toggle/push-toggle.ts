@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AvisosPushService, EstadoPush } from '../../../core/services/push.service';
+import { AvisosPushService, EstadoPush } from '../data/push.service';
 
 /** Interruptor de los avisos push en este dispositivo (dentro de la tarjeta de avisos de Configuración). */
 @Component({

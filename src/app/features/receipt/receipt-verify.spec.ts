@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ReceiptVerifyComponent } from './receipt-verify';
-import { ComprobanteService } from '../../core/services/receipt.service';
+import { ComprobanteService } from './data/receipt.service';
 
 describe('ReceiptVerifyComponent', () => {
   const servicio = { verificar: vi.fn() };

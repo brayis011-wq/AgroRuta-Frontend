@@ -1,4 +1,4 @@
-import { CasillaPlanilla, FilaPlanilla } from '../../../core/services/worker.service';
+import { CasillaPlanilla, FilaPlanilla } from '../../../core/data/worker.service';
 
 /** "2026-11-16" con la fecha local (no UTC) */
 export function isoLocal(d: Date): string {

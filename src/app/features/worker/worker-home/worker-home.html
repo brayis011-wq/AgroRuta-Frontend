@@ -273,200 +273,25 @@
   ></button>
   <dialog class="lado" open (click)="$event.stopPropagation()" (keydown.escape)="cerrarPanel()">
     @if (modoPanel === 'detalle' && trabajadorSeleccionado; as t) {
-      <header class="lado-head">
-        <span class="av grande" [class.gris]="t.estado !== 'ACTIVO'" aria-hidden="true">{{
-          iniciales(t)
-        }}</span>
-        <div>
-          <h2>{{ t.nombreCompleto }}</h2>
-          <p>
-            {{ 'workers.ui.idShort' | translate }} {{ t.cedula }}
-            @if (t.estado) {
-              <span class="est" [class]="t.estado">{{
-                'enums.estadoTrabajador.' + t.estado | translate
-              }}</span>
-            }
-          </p>
-        </div>
-        <button
-          type="button"
-          class="btn-ic"
-          (click)="cerrarPanel()"
-          [attr.aria-label]="'workers.home.panel.close' | translate"
-        >
-          <i class="ti ti-x" aria-hidden="true"></i>
-        </button>
-      </header>
-
-      <div class="lado-cuerpo">
-        @if (exito) {
-          <p class="aviso verde" role="status">
-            <i class="ti ti-circle-check" aria-hidden="true"></i>
-            {{ exito | translate: exitoParams }}
-          </p>
-        }
-        @if (error) {
-          <p class="aviso error" role="alert">
-            <i class="ti ti-alert-circle" aria-hidden="true"></i> {{ error | translate }}
-          </p>
-        }
-        @if (t.estado === 'SUSPENDIDO') {
-          <p class="aviso ambar" role="note">
-            <i class="ti ti-alert-triangle" aria-hidden="true"></i>
-            {{ 'workers.home.panel.suspendedNotice' | translate }}
-          </p>
-        }
-
-        <div class="acciones-r">
-          <button
-            type="button"
-            class="btn btn-prim"
-            [disabled]="t.estado !== 'ACTIVO'"
-            (click)="registrarJornal(t)"
-          >
-            <i class="ti ti-calendar-plus" aria-hidden="true"></i>
-            {{ 'workers.home.panel.registerWage' | translate }}
-          </button>
-          <button type="button" class="btn" (click)="verJornales(t)">
-            <i class="ti ti-calendar-week" aria-hidden="true"></i>
-            {{ 'workers.home.panel.viewWages' | translate }}
-          </button>
-          <button type="button" class="btn" (click)="verNominas(t)">
-            <i class="ti ti-file-invoice" aria-hidden="true"></i>
-            {{ 'workers.home.panel.viewRosters' | translate }}
-          </button>
-        </div>
-
-        <section class="bloque">
-          <h3>{{ 'workers.ui.data' | translate }}</h3>
-          <dl class="datos">
-            <div>
-              <dt>{{ 'workers.home.panel.currentPost' | translate }}</dt>
-              <dd>
-                {{ t.cargo?.nombre ?? '—' }}
-                @if (t.cargo) {
-                  <span class="suave"
-                    >· {{ t.cargo.valorJornal | pesos
-                    }}{{ 'workers.home.list.perDay' | translate }}</span
-                  >
-                }
-              </dd>
-            </div>
-            <div>
-              <dt>{{ 'workers.ui.contract' | translate }}</dt>
-              <dd>
-                {{ t.tipoContrato ? ('enums.tipoContrato.' + t.tipoContrato | translate) : '—' }}
-              </dd>
-            </div>
-            <div>
-              <dt>{{ 'workers.ui.hireDate' | translate }}</dt>
-              <dd>{{ t.fechaIngreso ? (t.fechaIngreso | fecha) : '—' }}</dd>
-            </div>
-            <div>
-              <dt>{{ 'workers.ui.phone' | translate }}</dt>
-              <dd>{{ t.telefono || '—' }}</dd>
-            </div>
-            @if (t.direccion) {
-              <div>
-                <dt>{{ 'workers.ui.address' | translate }}</dt>
-                <dd>{{ t.direccion }}</dd>
-              </div>
-            }
-          </dl>
-          <div class="fila-btn">
-            <button type="button" class="btn" (click)="abrirEditar(t)">
-              <i class="ti ti-pencil" aria-hidden="true"></i>
-              {{ 'workers.home.panel.edit' | translate }}
-            </button>
-            <button type="button" class="btn" (click)="abrirCambiarCargo(t)">
-              <i class="ti ti-tag" aria-hidden="true"></i>
-              {{ 'workers.home.panel.changePost' | translate }}
-            </button>
-          </div>
-        </section>
-
-        <section class="bloque">
-          <h3>
-            {{ 'workers.home.access.title' | translate }}
-            <app-ayuda clave="help.portal" termino="help.portalTerm" />
-          </h3>
-          <div class="acceso" [class]="'acceso-' + (t.accesoEstado || 'NINGUNO')">
-            @switch (t.accesoEstado) {
-              @case ('PENDIENTE') {
-                <p>
-                  {{
-                    'workers.home.access.pendingText'
-                      | translate: { account: t.accesoNombre, email: t.accesoEmail }
-                  }}
-                </p>
-                <p class="suave">{{ 'workers.home.access.pendingHint' | translate }}</p>
-                <div class="fila-btn">
-                  <button
-                    type="button"
-                    class="btn btn-prim"
-                    [disabled]="guardando"
-                    (click)="aprobarAcceso(t)"
-                  >
-                    <i class="ti ti-check" aria-hidden="true"></i>
-                    {{ 'workers.home.access.approve' | translate }}
-                  </button>
-                  <button
-                    type="button"
-                    class="btn"
-                    [disabled]="guardando"
-                    (click)="rechazarAcceso(t)"
-                  >
-                    {{ 'workers.home.access.reject' | translate }}
-                  </button>
-                </div>
-              }
-              @case ('APROBADO') {
-                <p>
-                  {{ 'workers.home.access.approvedText' | translate: { email: t.accesoEmail } }}
-                </p>
-                <div class="fila-btn">
-                  <button
-                    type="button"
-                    class="btn"
-                    [disabled]="guardando"
-                    (click)="rechazarAcceso(t)"
-                  >
-                    <i class="ti ti-lock" aria-hidden="true"></i>
-                    {{ 'workers.home.access.revoke' | translate }}
-                  </button>
-                </div>
-              }
-              @default {
-                <p>{{ 'workers.home.access.noneText' | translate: { cedula: t.cedula } }}</p>
-              }
-            }
-          </div>
-        </section>
-
-        <section class="bloque">
-          <h3>{{ 'workers.home.panel.stateManagement' | translate }}</h3>
-          <div class="fila-btn">
-            @if (t.estado === 'SUSPENDIDO') {
-              <button type="button" class="btn" (click)="reactivar(t)">
-                <i class="ti ti-player-play" aria-hidden="true"></i>
-                {{ 'workers.home.panel.reactivate' | translate }}
-              </button>
-            }
-            @if (t.estado === 'ACTIVO') {
-              <button type="button" class="btn" (click)="suspender(t)">
-                <i class="ti ti-player-pause" aria-hidden="true"></i>
-                {{ 'workers.home.panel.suspend' | translate }}
-              </button>
-            }
-            <button type="button" class="btn btn-borrar" (click)="desactivar(t)">
-              <i class="ti ti-user-off" aria-hidden="true"></i>
-              {{ 'workers.home.panel.deactivate' | translate }}
-            </button>
-          </div>
-        </section>
-      </div>
+      <app-ficha-trabajador
+        [trabajador]="t"
+        [guardando]="guardando"
+        [exito]="exito"
+        [exitoParams]="exitoParams"
+        [error]="error"
+        (cerrar)="cerrarPanel()"
+        (registrarJornal)="registrarJornal($event)"
+        (verJornales)="verJornales($event)"
+        (verNominas)="verNominas($event)"
+        (editar)="abrirEditar($event)"
+        (cambiarCargo)="abrirCambiarCargo($event)"
+        (aprobarAcceso)="aprobarAcceso($event)"
+        (rechazarAcceso)="rechazarAcceso($event)"
+        (reactivar)="reactivar($event)"
+        (suspender)="suspender($event)"
+        (desactivar)="desactivar($event)"
+      />
     }
-
     @if (modoPanel === 'nuevo') {
       <header class="lado-head">
         <span class="ic verde" aria-hidden="true"><i class="ti ti-user-plus"></i></span>

@@ -5,9 +5,9 @@ import { provideRouter, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { RegistrarFumigacion } from './log-spraying';
-import { CultivoService } from '../../../../core/services/crop.service';
-import { AgriculturalInputService } from '../../../../core/services/agricultural-input.service';
-import { InventarioService } from '../../../../core/services/inventory.service';
+import { CultivoService } from '../../../../core/data/crop.service';
+import { AgriculturalInputService } from '../../../../core/data/agricultural-input.service';
+import { InventarioService } from '../../../../core/data/inventory.service';
 
 describe('RegistrarFumigacion', () => {
   let component: RegistrarFumigacion;
