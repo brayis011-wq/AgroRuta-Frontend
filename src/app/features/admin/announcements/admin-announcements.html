@@ -1,0 +1,103 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ 'admin.badge' | translate }}</p>
+      <h1 class="page-title">{{ 'admin.announce.title' | translate }}</h1>
+      <p class="page-sub">{{ 'admin.announce.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  @if (resultado(); as r) {
+    <div class="banner" [class.error]="r.tipo === 'error'" role="status">
+      <span>{{ r.texto }}</span>
+      <button
+        type="button"
+        (click)="resultado.set(null)"
+        [attr.aria-label]="'admin.common.close' | translate"
+      >
+        ×
+      </button>
+    </div>
+  }
+
+  <div class="card">
+    <form class="cuerpo campos separado" (ngSubmit)="pedirConfirmacion()">
+      <label class="campo ancho"
+        >{{ 'admin.announce.titleLabel' | translate }}
+        <input
+          id="anuncio-titulo"
+          class="input"
+          name="titulo"
+          [maxlength]="MAX_TITULO"
+          [(ngModel)]="titulo"
+          required
+        />
+        <span class="contador">{{
+          'admin.announce.chars' | translate: { n: titulo.length, max: MAX_TITULO }
+        }}</span>
+      </label>
+      <label class="campo ancho"
+        >{{ 'admin.announce.message' | translate }}
+        <textarea
+          id="anuncio-mensaje"
+          class="input"
+          name="mensaje"
+          [maxlength]="MAX_MENSAJE"
+          [(ngModel)]="mensaje"
+          required
+        ></textarea>
+        <span class="contador">{{
+          'admin.announce.chars' | translate: { n: mensaje.length, max: MAX_MENSAJE }
+        }}</span>
+      </label>
+      <label class="campo"
+        >{{ 'admin.announce.to' | translate }}
+        <select id="anuncio-rol" class="select" name="rol" [(ngModel)]="rol">
+          <option value="">{{ 'admin.announce.all' | translate }}</option>
+          @for (r of roles; track r) {
+            <option [value]="r">{{ 'enums.rol.' + r | translate }}</option>
+          }
+        </select>
+      </label>
+      <div>
+        <button type="submit" class="btn btn-primary" [disabled]="!listo()">
+          <i class="ti ti-speakerphone" aria-hidden="true"></i>
+          {{ 'admin.announce.send' | translate }}
+        </button>
+      </div>
+      <p class="nota campo ancho">{{ 'admin.announce.hint' | translate }}</p>
+    </form>
+  </div>
+</section>
+
+@if (confirmando()) {
+  <div class="overlay" (click)="!enviando() && confirmando.set(false)">
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="anuncio-confirmar"
+      (click)="$event.stopPropagation()"
+    >
+      <h3 id="anuncio-confirmar">{{ 'admin.announce.confirmTitle' | translate }}</h3>
+      <p>
+        <strong>{{ titulo }}</strong>
+      </p>
+      <p>{{ mensaje }}</p>
+      <p class="nota">{{ 'admin.announce.confirmText' | translate: { to: destino() } }}</p>
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="btn btn-ghost"
+          (click)="confirmando.set(false)"
+          [disabled]="enviando()"
+        >
+          {{ 'common.cancel' | translate }}
+        </button>
+        <button type="button" class="btn btn-primary" (click)="enviar()" [disabled]="enviando()">
+          {{ (enviando() ? 'common.saving' : 'admin.announce.send') | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

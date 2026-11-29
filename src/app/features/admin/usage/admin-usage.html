@@ -1,0 +1,94 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ 'admin.badge' | translate }}</p>
+      <h1 class="page-title">{{ 'admin.usage.title' | translate }}</h1>
+      <p class="page-sub">{{ 'admin.usage.subtitle' | translate }}</p>
+    </div>
+    <button type="button" class="btn btn-ghost" (click)="cargar()" [disabled]="cargando()">
+      <i class="ti ti-refresh" aria-hidden="true"></i>{{ 'admin.status.refresh' | translate }}
+    </button>
+  </header>
+
+  @if (cargando() && !uso()) {
+    <div class="card estado">{{ 'common.loading' | translate }}</div>
+  } @else if (error()) {
+    <div class="banner error">
+      <span>{{ 'admin.usage.errors.load' | translate }}</span>
+      <button type="button" class="btn btn-sm btn-ghost" (click)="cargar()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </div>
+  } @else if (uso(); as u) {
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <i class="ti ti-users" aria-hidden="true"></i> {{ 'admin.usage.weekly' | translate }}
+        </h2>
+      </div>
+      <div class="barras">
+        @for (s of u.semanas; track s.inicio) {
+          <div class="barra-fila">
+            <span>{{ 'admin.usage.week' | translate: { date: fecha(s.inicio) } }}</span>
+            <div
+              class="barra-pista"
+              [attr.aria-label]="'admin.usage.people' | translate: { count: s.personas }"
+            >
+              <div class="barra-relleno" [style.width.%]="ancho(s.personas, maxPersonas())"></div>
+            </div>
+            <span class="barra-valor">{{ num(s.personas) }}</span>
+          </div>
+        }
+        <p class="nota">{{ 'admin.usage.note' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="card separado">
+      <div class="card-head">
+        <h2 class="card-title">
+          <i class="ti ti-clipboard-list" aria-hidden="true"></i>
+          {{ 'admin.usage.records' | translate }}
+        </h2>
+      </div>
+      <div class="barras">
+        @for (r of u.registros; track r.modulo) {
+          <div class="barra-fila">
+            <span>{{ 'admin.usage.modules.' + r.modulo | translate }}</span>
+            <div class="barra-pista">
+              <div class="barra-relleno" [style.width.%]="ancho(r.cantidad, maxRegistros())"></div>
+            </div>
+            <span class="barra-valor">{{ num(r.cantidad) }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card separado">
+      <div class="card-head">
+        <h2 class="card-title">
+          <i class="ti ti-user-pause" aria-hidden="true"></i>
+          {{ 'admin.usage.inactive' | translate: { days: u.diasInactividad } }}
+        </h2>
+      </div>
+      @if (!u.agricultoresInactivos.length) {
+        <div class="estado">{{ 'admin.usage.noneInactive' | translate }}</div>
+      } @else {
+        <ul class="lista-simple">
+          @for (a of u.agricultoresInactivos; track a.id) {
+            <li>
+              <span
+                ><a class="link" [routerLink]="['../farmers', a.id]">{{ a.nombre }}</a>
+                <small>{{ a.email }}</small></span
+              >
+              <span class="senal" [class.mal]="!a.ultimoUso" [class.alerta]="!!a.ultimoUso">{{
+                a.ultimoUso
+                  ? ('admin.usage.lastSeen' | translate: { date: fecha(a.ultimoUso) })
+                  : ('admin.usage.never' | translate)
+              }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</section>

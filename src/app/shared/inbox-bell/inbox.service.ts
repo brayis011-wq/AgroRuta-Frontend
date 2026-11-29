@@ -2,7 +2,12 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
-export type TipoAviso = 'PAGO_REGISTRADO' | 'ACCESO_SOLICITADO' | 'ACCESO_RESUELTO' | 'RESUMEN_DIA';
+export type TipoAviso =
+  | 'PAGO_REGISTRADO'
+  | 'ACCESO_SOLICITADO'
+  | 'ACCESO_RESUELTO'
+  | 'RESUMEN_DIA'
+  | 'ANUNCIO';
 
 /** Un aviso de la campana (GET /api/notifications/inbox) */
 export interface AvisoBandeja {

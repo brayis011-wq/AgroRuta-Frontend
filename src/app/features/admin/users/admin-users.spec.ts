@@ -5,7 +5,13 @@ import { AdminService } from '../data/admin.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { UsuarioAdmin } from '../../../core/models/admin.model';
 
-const u = (id: number, nombre: string, rol: any, activo = true): UsuarioAdmin => ({
+const u = (
+  id: number,
+  nombre: string,
+  rol: any,
+  activo = true,
+  emailVerificado = true,
+): UsuarioAdmin => ({
   id,
   nombre,
   email: `${nombre.toLowerCase()}@agroruta.com`,
@@ -13,6 +19,7 @@ const u = (id: number, nombre: string, rol: any, activo = true): UsuarioAdmin =>
   activo,
   telefono: null,
   fechaCreacion: '2026-01-10T10:00:00',
+  emailVerificado,
 });
 
 describe('AdminUsuariosComponent', () => {
@@ -31,6 +38,29 @@ describe('AdminUsuariosComponent', () => {
       usuarios: vi.fn().mockReturnValue(of(lista)),
       cambiarEstado: vi.fn(),
       cambiarRol: vi.fn(),
+      bloqueadas: vi
+        .fn()
+        .mockReturnValue(
+          of([{ email: 'beto@agroruta.com', fallos: 10, hasta: '2026-11-28T21:30:00Z' }]),
+        ),
+      desbloquear: vi.fn().mockReturnValue(of(undefined)),
+      sesiones: vi.fn().mockReturnValue(
+        of([
+          {
+            id: 9,
+            dispositivo: 'Chrome · Windows',
+            iniciadaEn: null,
+            ultimoUso: '2026-11-28T20:00:00Z',
+          },
+        ]),
+      ),
+      cerrarSesiones: vi.fn().mockReturnValue(of({ cerradas: 1 })),
+      enviarRestablecimiento: vi
+        .fn()
+        .mockReturnValue(of({ id: 3, nombre: 'Ana', email: 'ana@agroruta.com' })),
+      reenviarVerificacion: vi
+        .fn()
+        .mockReturnValue(of({ id: 3, nombre: 'Ana', email: 'ana@agroruta.com' })),
     };
     await TestBed.configureTestingModule({
       imports: [AdminUsuariosComponent],
@@ -111,5 +141,35 @@ describe('AdminUsuariosComponent', () => {
     component.cancelar();
     expect(component.pendiente).toBeNull();
     expect(adminSvc.cambiarEstado).not.toHaveBeenCalled();
+  });
+
+  it('lists locked accounts and unlocks them', () => {
+    expect(component.bloqueadas.length).toBe(1);
+    component.desbloquear(component.bloqueadas[0]);
+    expect(adminSvc.desbloquear).toHaveBeenCalledWith('beto@agroruta.com');
+    expect(component.bloqueadas.length).toBe(0);
+    expect(component.mensaje?.tipo).toBe('ok');
+  });
+
+  it('opens the tools of a user with their sessions and closes them', () => {
+    component.abrirHerramientas(lista[1]);
+    expect(adminSvc.sesiones).toHaveBeenCalledWith(3);
+    expect(component.herramientas?.sesiones?.length).toBe(1);
+
+    component.cerrarSesiones(lista[1]);
+    expect(adminSvc.cerrarSesiones).toHaveBeenCalledWith(3);
+    expect(component.herramientas?.sesiones).toEqual([]);
+
+    component.enviarRestablecimiento(lista[1]);
+    expect(adminSvc.enviarRestablecimiento).toHaveBeenCalledWith(3);
+    expect(component.mensaje?.tipo).toBe('ok');
+  });
+
+  it('does not offer to close your own sessions', () => {
+    component.abrirHerramientas(lista[0]);
+    fixture.detectChanges();
+    const texto = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(component.esYo(lista[0])).toBe(true);
+    expect(texto).not.toContain('admin.users.tools.closeAll');
   });
 });

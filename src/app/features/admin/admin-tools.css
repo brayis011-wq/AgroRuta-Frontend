@@ -1,0 +1,176 @@
+/* Herramientas del administrador: estado, uso, anuncios, bitácora y cuentas */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.tarjeta-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.1rem 1.2rem;
+}
+.tarjeta-estado h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--a-ink);
+}
+.tarjeta-estado p {
+  margin: 0;
+  color: var(--a-text);
+  font-size: 0.9rem;
+}
+.tarjeta-estado .suave {
+  color: var(--a-muted);
+  font-size: 0.82rem;
+}
+.senal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.senal::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--a-muted);
+}
+.senal.ok {
+  color: var(--a-green-dark);
+}
+.senal.ok::before {
+  background: var(--a-green);
+}
+.senal.alerta {
+  color: var(--a-amber);
+}
+.senal.alerta::before {
+  background: var(--a-amber);
+}
+.senal.mal {
+  color: var(--a-red);
+}
+.senal.mal::before {
+  background: var(--a-red);
+}
+
+/* Formularios cortos */
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--a-muted);
+}
+.campo.ancho {
+  grid-column: 1 / -1;
+}
+textarea.input {
+  min-height: 6rem;
+  resize: vertical;
+  font: inherit;
+}
+.contador {
+  align-self: flex-end;
+  font-size: 0.78rem;
+  color: var(--a-muted);
+}
+
+/* Barras simples (uso por semana y por módulo) */
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem 1.2rem 1.2rem;
+}
+.barra-fila {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr 3.5rem;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--a-text);
+}
+.barra-pista {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--a-line);
+  overflow: hidden;
+}
+.barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--a-green);
+}
+.barra-valor {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lista-simple {
+  list-style: none;
+  margin: 0;
+  padding: 0 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.lista-simple li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--a-line);
+  font-size: 0.88rem;
+}
+.lista-simple li:last-child {
+  border-bottom: none;
+}
+.lista-simple small {
+  display: block;
+  color: var(--a-muted);
+  font-size: 0.78rem;
+}
+.paginas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.2rem 1rem;
+  color: var(--a-muted);
+  font-size: 0.85rem;
+}
+.cuerpo {
+  padding: 0 1.2rem 1.2rem;
+}
+.nota {
+  color: var(--a-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .barra-fila {
+    grid-template-columns: 1fr 3rem;
+  }
+  .barra-fila .barra-pista {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+.separado {
+  margin-top: 1rem;
+}

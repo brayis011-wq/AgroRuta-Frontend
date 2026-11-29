@@ -82,6 +82,15 @@ describe('textoAviso', () => {
     );
   });
 
+  it('un anuncio del administrador se muestra tal cual lo escribió, con su ícono', () => {
+    expect(textoAviso(aviso({ tipo: 'ANUNCIO' }), t, 'en')).toMatchObject({
+      titulo: 'Título del servidor',
+      cuerpo: 'Cuerpo del servidor',
+      icono: 'ti-speakerphone',
+      tono: 'azul',
+    });
+  });
+
   it('un tipo desconocido muestra el texto que guardó el servidor', () => {
     expect(textoAviso(aviso({ tipo: null }), t, 'en')).toMatchObject({
       titulo: 'Título del servidor',

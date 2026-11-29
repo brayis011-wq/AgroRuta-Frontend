@@ -20,7 +20,40 @@
     </div>
   }
 
-  <div class="card">
+  @if (bloqueadas.length) {
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <i class="ti ti-lock" aria-hidden="true"></i> {{ 'admin.users.locked.title' | translate }}
+        </h2>
+      </div>
+      <p class="nota cuerpo">{{ 'admin.users.locked.hint' | translate }}</p>
+      <ul class="lista-simple">
+        @for (b of bloqueadas; track b.email) {
+          <li>
+            <span
+              >{{ b.email }}
+              <small
+                >{{ 'admin.users.locked.until' | translate: { time: hora(b.hasta) } }} ·
+                {{ 'admin.users.locked.attempts' | translate: { count: b.fallos } }}</small
+              ></span
+            >
+            <button
+              type="button"
+              class="btn btn-sm btn-primary"
+              [disabled]="trabajando"
+              (click)="desbloquear(b)"
+            >
+              <i class="ti ti-lock-open" aria-hidden="true"></i>
+              {{ 'admin.users.locked.unlock' | translate }}
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="card separado">
     <div class="card-head">
       <h2 class="card-title">
         {{ 'admin.users.count' | translate: { shown: filtrados.length, total: usuarios.length } }}
@@ -58,6 +91,15 @@
           <option value="activos">{{ 'admin.users.onlyActive' | translate }}</option>
           <option value="inactivos">{{ 'admin.users.onlyInactive' | translate }}</option>
         </select>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          [disabled]="!filtrados.length"
+          (click)="exportarCsv()"
+        >
+          <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+          {{ 'admin.users.exportCsv' | translate }}
+        </button>
       </div>
     </div>
 
@@ -99,6 +141,9 @@
                     <span class="me">{{ 'admin.users.you' | translate }}</span>
                   }
                   <span class="cell-sub">{{ u.email }}</span>
+                  @if (!u.emailVerificado) {
+                    <span class="pill off">{{ 'admin.users.unverified' | translate }}</span>
+                  }
                 </td>
                 <td [attr.data-label]="'admin.users.table.role' | translate">
                   <select
@@ -137,6 +182,15 @@
                   >
                     {{ (u.activo ? 'admin.users.deactivate' : 'admin.users.activate') | translate }}
                   </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-ghost"
+                    [attr.aria-label]="'admin.users.moreOf' | translate: { name: u.nombre }"
+                    (click)="abrirHerramientas(u)"
+                  >
+                    <i class="ti ti-dots" aria-hidden="true"></i>
+                    {{ 'admin.users.more' | translate }}
+                  </button>
                 </td>
               </tr>
             }
@@ -146,6 +200,99 @@
     }
   </div>
 </section>
+
+<!-- Herramientas de un usuario: sesiones y enlaces por correo -->
+@if (herramientas; as h) {
+  <div class="overlay" (click)="cerrarHerramientas()">
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="herramientas-titulo"
+      (click)="$event.stopPropagation()"
+    >
+      <h3 id="herramientas-titulo">
+        {{ 'admin.users.tools.title' | translate: { name: h.usuario.nombre } }}
+      </h3>
+      <p class="nota">{{ h.usuario.email }}</p>
+
+      <h4>{{ 'admin.users.tools.sessions' | translate }}</h4>
+      @if (h.error) {
+        <p class="nota">{{ 'admin.users.tools.errors.sessions' | translate }}</p>
+      } @else if (h.sesiones === null) {
+        <p class="nota">{{ 'common.loading' | translate }}</p>
+      } @else if (!h.sesiones.length) {
+        <p class="nota">{{ 'admin.users.tools.noSessions' | translate }}</p>
+      } @else {
+        <ul class="lista-simple">
+          @for (s of h.sesiones; track s.id) {
+            <li>
+              <span
+                >{{ s.dispositivo || ('admin.users.tools.unknownDevice' | translate) }}
+                <small>{{
+                  'admin.users.tools.lastUse' | translate: { date: hora(s.ultimoUso ?? '') }
+                }}</small></span
+              >
+            </li>
+          }
+        </ul>
+        @if (esYo(h.usuario)) {
+          <p class="nota">{{ 'admin.users.tools.selfHint' | translate }}</p>
+        } @else {
+          <button
+            type="button"
+            class="btn btn-sm btn-danger"
+            [disabled]="trabajando"
+            (click)="cerrarSesiones(h.usuario)"
+          >
+            <i class="ti ti-logout" aria-hidden="true"></i>
+            {{ 'admin.users.tools.closeAll' | translate }}
+          </button>
+          <p class="nota">{{ 'admin.users.tools.closeAllHint' | translate }}</p>
+        }
+      }
+
+      <h4>{{ 'admin.users.tools.links' | translate }}</h4>
+      @if (!h.usuario.activo) {
+        <p class="nota">{{ 'admin.users.tools.inactiveHint' | translate }}</p>
+      } @else {
+        <div class="dialog-actions">
+          <button
+            type="button"
+            class="btn btn-sm btn-ghost"
+            [disabled]="trabajando"
+            (click)="enviarRestablecimiento(h.usuario)"
+          >
+            <i class="ti ti-key" aria-hidden="true"></i>
+            {{ 'admin.users.tools.sendReset' | translate }}
+          </button>
+          @if (!h.usuario.emailVerificado) {
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              [disabled]="trabajando"
+              (click)="reenviarVerificacion(h.usuario)"
+            >
+              <i class="ti ti-mail-forward" aria-hidden="true"></i>
+              {{ 'admin.users.tools.resendVerify' | translate }}
+            </button>
+          }
+        </div>
+      }
+
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="btn btn-ghost"
+          (click)="cerrarHerramientas()"
+          [disabled]="trabajando"
+        >
+          {{ 'admin.common.close' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
 
 <!-- Confirmación -->
 @if (pendiente; as p) {

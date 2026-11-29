@@ -67,6 +67,9 @@ export function textoAviso(a: AvisoBandeja, t: Traducir, lang: string): TextoAvi
       }
       return { titulo: t('inbox.types.RESUMEN_DIA.title'), cuerpo, icono: 'ti-sun', tono: 'ambar' };
     }
+    // El administrador escribió el anuncio: se muestra tal cual, en el idioma en que lo escribió
+    case 'ANUNCIO':
+      return { titulo: a.titulo, cuerpo: a.cuerpo, icono: 'ti-speakerphone', tono: 'azul' };
     default:
       return { titulo: a.titulo, cuerpo: a.cuerpo, icono: 'ti-bell', tono: 'gris' };
   }

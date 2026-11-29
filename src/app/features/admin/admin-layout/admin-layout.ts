@@ -44,7 +44,11 @@ export class AdminLayoutComponent {
   readonly secciones: NavSeccion[] = [
     {
       titulo: 'admin.nav.sections.panel',
-      items: [{ ruta: 'summary', icono: 'ti-layout-dashboard', etiqueta: 'admin.nav.summary' }],
+      items: [
+        { ruta: 'summary', icono: 'ti-layout-dashboard', etiqueta: 'admin.nav.summary' },
+        { ruta: 'status', icono: 'ti-heart-rate-monitor', etiqueta: 'admin.nav.status' },
+        { ruta: 'usage', icono: 'ti-chart-bar', etiqueta: 'admin.nav.usage' },
+      ],
     },
     {
       titulo: 'admin.nav.sections.management',
@@ -53,11 +57,13 @@ export class AdminLayoutComponent {
         { ruta: 'farmers', icono: 'ti-plant-2', etiqueta: 'admin.nav.farmers' },
         { ruta: 'crops', icono: 'ti-seeding', etiqueta: 'admin.nav.crops' },
         { ruta: 'inputs', icono: 'ti-flask', etiqueta: 'admin.nav.inputs' },
+        { ruta: 'announcements', icono: 'ti-speakerphone', etiqueta: 'admin.nav.announcements' },
       ],
     },
     {
       titulo: 'admin.nav.sections.system',
       items: [
+        { ruta: 'log', icono: 'ti-history', etiqueta: 'admin.nav.log' },
         { ruta: 'backups', icono: 'ti-database', etiqueta: 'admin.nav.backups' },
         { ruta: 'account', icono: 'ti-user-cog', etiqueta: 'admin.nav.account' },
       ],

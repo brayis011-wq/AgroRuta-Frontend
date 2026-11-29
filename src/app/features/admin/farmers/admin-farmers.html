@@ -35,6 +35,15 @@
           <option value="trabajadores">{{ 'admin.farmers.sort.workers' | translate }}</option>
           <option value="pagado">{{ 'admin.farmers.sort.paid' | translate }}</option>
         </select>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          [disabled]="!visibles.length"
+          (click)="exportarCsv()"
+        >
+          <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+          {{ 'admin.farmers.exportCsv' | translate }}
+        </button>
       </div>
     </div>
 

@@ -51,3 +51,17 @@ export function formatoNumeroHasta(
     maximumFractionDigits: maxDecimales,
   }).format(valor ?? 0);
 }
+
+/** "28 nov 2026, 9:15 p. m." según el idioma activo; '—' si no hay fecha */
+export function formatoFechaHora(valor: string | null | undefined, lang: string): string {
+  if (!valor) return '—';
+  const fecha = new Date(valor);
+  if (Number.isNaN(fecha.getTime())) return '—';
+  return new Intl.DateTimeFormat(localeDe(lang), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(fecha);
+}

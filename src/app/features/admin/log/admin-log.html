@@ -1,0 +1,100 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ 'admin.badge' | translate }}</p>
+      <h1 class="page-title">{{ 'admin.log.title' | translate }}</h1>
+      <p class="page-sub">{{ 'admin.log.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="card-head">
+      <h2 class="card-title">{{ 'admin.log.title' | translate }}</h2>
+      <div class="toolbar">
+        <select
+          id="bitacora-accion"
+          class="select"
+          [(ngModel)]="accion"
+          (ngModelChange)="filtrar()"
+          [attr.aria-label]="'admin.log.filter' | translate"
+        >
+          <option value="">{{ 'admin.log.all' | translate }}</option>
+          @for (a of acciones(); track a) {
+            <option [value]="a">{{ 'admin.log.actions.' + a | translate }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (cargando()) {
+      <div class="estado">{{ 'common.loading' | translate }}</div>
+    } @else if (error()) {
+      <div class="estado">
+        {{ 'admin.log.errors.load' | translate }}
+        <button type="button" class="btn btn-sm btn-ghost" (click)="cargar()">
+          {{ 'common.retry' | translate }}
+        </button>
+      </div>
+    } @else if (datos(); as d) {
+      @if (!d.contenido.length) {
+        <div class="estado">{{ 'admin.log.empty' | translate }}</div>
+      } @else {
+        <div class="table-wrap">
+          <table class="resp">
+            <thead>
+              <tr>
+                <th>{{ 'admin.log.when' | translate }}</th>
+                <th>{{ 'admin.log.who' | translate }}</th>
+                <th>{{ 'admin.log.action' | translate }}</th>
+                <th>{{ 'admin.log.detail' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of d.contenido; track r.id) {
+                <tr>
+                  <td class="muted" [attr.data-label]="'admin.log.when' | translate">
+                    {{ fecha(r.creadoEn) }}
+                  </td>
+                  <td [attr.data-label]="'admin.log.who' | translate">
+                    {{ r.usuarioNombre ?? ('admin.log.system' | translate) }}
+                  </td>
+                  <td [attr.data-label]="'admin.log.action' | translate">
+                    <span class="pill">{{ 'admin.log.actions.' + r.accion | translate }}</span>
+                  </td>
+                  <td class="prin" [attr.data-label]="'admin.log.detail' | translate">
+                    {{ r.detalle ?? '—' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (d.totalPaginas > 1) {
+          <div class="paginas">
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              [disabled]="d.pagina === 0"
+              (click)="irA(d.pagina - 1)"
+            >
+              <i class="ti ti-chevron-left" aria-hidden="true"></i>
+              {{ 'admin.log.prev' | translate }}
+            </button>
+            <span>{{
+              'admin.log.page' | translate: { page: d.pagina + 1, pages: d.totalPaginas }
+            }}</span>
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              [disabled]="d.pagina + 1 >= d.totalPaginas"
+              (click)="irA(d.pagina + 1)"
+            >
+              {{ 'admin.log.next' | translate }}
+              <i class="ti ti-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

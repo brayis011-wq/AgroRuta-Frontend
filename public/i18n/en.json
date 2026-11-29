@@ -6,7 +6,7 @@
   "gastos": {"title":"Overhead costs","subtitle":"Transport, tools or utilities that don't belong to a specific planting. They're subtracted in profitability to show the real profit.","seeProfit":"See profitability","new":"New expense","farm":"Farm","allFarms":"All farms","kpi":{"total":"Spent in the period","count":"{{count}} expenses","top":"Biggest category","topFarm":"Farm with most costs"},"byCategory":"By category","list":"Expenses","emptyTitle":"No expenses in this period","empty":"Log here what you pay for the farm that isn't for a planting: freight, a brush cutter, the electricity bill…","col":{"date":"Date","what":"What","category":"Category","farm":"Farm","amount":"Amount"},"formNew":"New expense","formEdit":"Edit expense","formHelp":"Costs of a planting go in the planting (activity or spraying).","category":"Category","what":"What was it for? *","whatPlaceholder":"E.g. Fertilizer freight to the farm","amount":"Amount ($) *","date":"Date *","chooseFarm":"Choose the farm","saved":"Expense saved","confirmDelete":"Delete the expense \"{{what}}\"?","errors":{"load":"Couldn't load the expenses","incomplete":"Choose the farm and enter what it was for, the amount and the date.","save":"Couldn't save the expense","delete":"Couldn't delete the expense"}},
   "shortcuts": {"title":"Keyboard shortcuts","search":"Search","new":"New (depends on the screen)","home":"Go to Home","crops":"Go to Crops","team":"Go to Team","wages":"Go to Workdays","payrolls":"Go to Payrolls","reports":"Go to Reports","help":"Show this list"},
   "unsaved": {"title":"Leave without saving?","message":"What you typed in this form will be lost.","leave":"Leave without saving"},
-  "inbox": {"title":"Notifications","short":"Alerts","open":"Open notifications","openUnread":"Open notifications ({{count}} unread)","close":"Close notifications","markAll":"Mark all as read","unread":"Unread","empty":"No notifications","emptyHint":"Payments, access requests and the morning summary will show up here.","error":"Notifications could not be loaded. Try again in a moment.","settings":"Notification settings","period":"{{from}} to {{to}}","yourEmployer":"Your employer","types":{"PAGO_REGISTRADO":{"title":"A payment was recorded for you","body":"You received {{amount}}"},"ACCESO_SOLICITADO":{"title":"Portal access request","body":"{{worker}} wants to see their workdays and payments. Approve or reject it."},"ACCESO_RESUELTO":{"approved":{"title":"You can now enter your portal","body":"{{employer}} approved your access. You can see your workdays, payrolls and payments."},"rejected":{"title":"Your request was not approved","body":"If you think this is a mistake, talk to {{employer}}."},"removed":{"title":"Your portal access was removed","body":"If you think this is a mistake, talk to {{employer}}."}},"RESUMEN_DIA":{"title":"Your farm today"}},"summary":{"alertas":"Crop alerts: {{count}}","clima":"Weather alerts: {{count}}","insumos":"Supplies running low: {{count}}","generic":"There are things to check today"}},
+  "inbox": {"title":"Notifications","short":"Alerts","open":"Open notifications","openUnread":"Open notifications ({{count}} unread)","close":"Close notifications","markAll":"Mark all as read","unread":"Unread","empty":"No notifications","emptyHint":"Payments, access requests and the morning summary will show up here.","error":"Notifications could not be loaded. Try again in a moment.","settings":"Notification settings","period":"{{from}} to {{to}}","yourEmployer":"Your employer","types":{"PAGO_REGISTRADO":{"title":"A payment was recorded for you","body":"You received {{amount}}"},"ACCESO_SOLICITADO":{"title":"Portal access request","body":"{{worker}} wants to see their workdays and payments. Approve or reject it."},"ACCESO_RESUELTO":{"approved":{"title":"You can now enter your portal","body":"{{employer}} approved your access. You can see your workdays, payrolls and payments."},"rejected":{"title":"Your request was not approved","body":"If you think this is a mistake, talk to {{employer}}."},"removed":{"title":"Your portal access was removed","body":"If you think this is a mistake, talk to {{employer}}."}},"RESUMEN_DIA":{"title":"Your farm today"},"ANUNCIO":{"title":"Announcement"}},"summary":{"alertas":"Crop alerts: {{count}}","clima":"Weather alerts: {{count}}","insumos":"Supplies running low: {{count}}","generic":"There are things to check today"}},
   "slowServer": {"title":"The server is taking a while to respond","desc":"If it was idle for a while, it can take up to a minute to wake up. Keep this page open."},
   "firstSteps": {"title":"First steps","subtitle":"Five steps to set up your account. They check off on their own.","progress":"{{done}} of {{total}}","hide":"Hide","hideHint":"Don’t show again in this browser","start":"Start","go":"Go","done":"Done","steps":{"farm":{"title":"Create your farm","desc":"Place it on the map to see the local weather."},"plot":{"title":"Draw a plot","desc":"The parts of the farm where you plant."},"planting":{"title":"Record a planting","desc":"What you planted and when. That is where you log sprayings and harvests."},"worker":{"title":"Add a worker","desc":"With their position and daily pay."},"wage":{"title":"Record a workday","desc":"Each day worked. Workdays add up to the payroll."}}},
   "help": {"open":"What is {{term}}?","carenciaTerm":"Pre-harvest interval","carencia":"Days to wait after spraying before harvesting, so the product does not end up in what is sold or eaten. The product label says how many.","reentradaTerm":"Re-entry interval","reentrada":"Hours nobody should enter the plot after spraying, to avoid touching or breathing the product. The label says this too.","portalTerm":"App access","portal":"The worker signs up with their ID number and, if you approve, sees their workdays, payrolls and payments on their phone. They only see their own and cannot change anything."},
@@ -1263,7 +1263,11 @@
       "inputs": "Inputs",
       "crops": "Crops",
       "backups": "Backups",
-      "account": "My account"
+      "account": "My account",
+      "status": "System status",
+      "usage": "App usage",
+      "log": "Activity log",
+      "announcements": "Announcements"
     },
     "common": {
       "refresh": "Refresh",
@@ -1273,7 +1277,12 @@
       "inactive": "Inactive"
     },
     "summary": {
-      "line": {"farms": "{{count}} farms", "farmsOne": "{{count}} farm", "workers": "{{count}} workers", "workersOne": "{{count}} worker"},
+      "line": {
+        "farms": "{{count}} farms",
+        "farmsOne": "{{count}} farm",
+        "workers": "{{count}} workers",
+        "workersOne": "{{count}} worker"
+      },
       "recentUsers": "Recent accounts",
       "paid": "paid",
       "noFarmers": "No farmers registered yet.",
@@ -1344,12 +1353,60 @@
       "errors": {
         "load": "Could not load users.",
         "save": "Could not save the change."
+      },
+      "unverified": "Email not confirmed",
+      "more": "More",
+      "moreOf": "More actions for {{name}}",
+      "exportCsv": "Export CSV",
+      "csv": {
+        "file": "users",
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "status": "Status",
+        "verified": "Email confirmed",
+        "phone": "Phone",
+        "since": "Joined",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "tools": {
+        "title": "{{name}}'s account",
+        "sessions": "Open sessions",
+        "noSessions": "No open sessions.",
+        "unknownDevice": "Unidentified device",
+        "lastUse": "Last used {{date}}",
+        "closeAll": "Close all sessions",
+        "closeAllHint": "They will have to sign in again on every device (fully closed within 15 minutes).",
+        "links": "Email links",
+        "sendReset": "Send a new-password link",
+        "resendVerify": "Resend the email confirmation link",
+        "inactiveHint": "This account is deactivated: activate it to send links.",
+        "selfHint": "Your own sessions are closed in My account › Security.",
+        "done": {
+          "closed": "{{count}} sessions of {{name}} were closed.",
+          "reset": "We sent {{email}} a link to choose a new password.",
+          "verify": "We resent {{email}} the link to confirm their email."
+        },
+        "errors": {
+          "sessions": "Could not load the sessions.",
+          "action": "It could not be done. Try again."
+        }
+      },
+      "locked": {
+        "title": "Locked accounts",
+        "hint": "Accounts lock for 15 minutes after 10 wrong passwords in a row. Unlock only if you know it is the person.",
+        "until": "Locked until {{time}}",
+        "attempts": "{{count}} attempts",
+        "unlock": "Unlock",
+        "done": "{{email}} was unlocked: they can try again."
       }
     },
     "farmers": {
       "title": "Farmers",
       "subtitle": "See each farmer's farms, workers and payrolls.",
-      "count": "{{count}} farmers", "countOne": "1 farmer",
+      "count": "{{count}} farmers",
+      "countOne": "1 farmer",
       "search": "Search farmer",
       "sortBy": "Sort by",
       "sort": {
@@ -1389,7 +1446,20 @@
       },
       "noFarms": "This farmer has no farms.",
       "noWorkers": "This farmer has no workers.",
-      "noPayrolls": "This farmer hasn't generated payrolls."
+      "noPayrolls": "This farmer hasn't generated payrolls.",
+      "exportCsv": "Export CSV",
+      "csv": {
+        "file": "farmers",
+        "name": "Name",
+        "email": "Email",
+        "status": "Status",
+        "farms": "Farms",
+        "hectares": "Hectares",
+        "workers": "Active workers",
+        "payrolls": "Payrolls",
+        "paid": "Total paid",
+        "since": "Joined"
+      }
     },
     "crops": {
       "title": "Crops and varieties",
@@ -1414,7 +1484,11 @@
       "loadError": "The crop catalog could not be loaded."
     },
     "inputs": {
-      "filter": {"all": "All", "active": "Active", "inactive": "Inactive"},
+      "filter": {
+        "all": "All",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
       "filterState": "Filter by state",
       "statusError": "Could not change the input status.",
       "deactivated": "{{name}} was deactivated. It will no longer appear when recording sprayings.",
@@ -1446,6 +1520,142 @@
         "name": "Enter a name (150 characters max).",
         "dose": "The dose must be greater than 0.",
         "reentry": "It can't be negative."
+      }
+    },
+    "log": {
+      "title": "Activity log",
+      "subtitle": "What was done in the system, by whom and when.",
+      "all": "All actions",
+      "filter": "Filter by action",
+      "empty": "No actions recorded yet.",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "detail": "Detail",
+      "system": "System",
+      "page": "Page {{page}} of {{pages}}",
+      "prev": "Newer",
+      "next": "Older",
+      "errors": {
+        "load": "Could not load the activity log."
+      },
+      "actions": {
+        "USUARIO_ESTADO": "Account activated or deactivated",
+        "USUARIO_ROL": "Role changed",
+        "CUENTA_DESBLOQUEADA": "Account unlocked",
+        "SESIONES_CERRADAS": "Sessions closed",
+        "ENLACE_CONTRASENA": "Password link",
+        "ENLACE_VERIFICACION": "Verification link",
+        "COPIA_CREADA": "Backup created",
+        "COPIA_RESTAURADA": "Backup restored",
+        "COPIA_BORRADA": "Backup deleted",
+        "INSUMO_CREADO": "Input added",
+        "INSUMO_EDITADO": "Input edited",
+        "INSUMO_ESTADO": "Input activated or deactivated",
+        "INSUMO_BORRADO": "Input removed",
+        "CULTIVO_CREADO": "Crop added",
+        "VARIEDAD_CREADA": "Variety added",
+        "CULTIVO_ESTADO": "Crop activated or deactivated",
+        "VARIEDAD_ESTADO": "Variety activated or deactivated",
+        "PRECIOS_ACTUALIZADOS": "SIPSA prices updated",
+        "ANUNCIO": "Announcement sent",
+        "LIMITES_IA": "AI limits"
+      }
+    },
+    "status": {
+      "title": "System status",
+      "subtitle": "Backups, prices, external services, AI and server at a glance.",
+      "refresh": "Refresh",
+      "noData": "No data",
+      "backups": {
+        "title": "Backups",
+        "none": "No backups yet.",
+        "last": "Latest: {{date}}",
+        "count": "{{count}} stored · {{size}}",
+        "open": "See backups"
+      },
+      "prices": {
+        "title": "SIPSA prices",
+        "week": "Week of {{date}}",
+        "updated": "Fetched {{date}}",
+        "none": "No prices yet.",
+        "updating": "Updating now…",
+        "error": "Last attempt failed: {{error}}"
+      },
+      "services": {
+        "title": "External services",
+        "mail": "Email (Gmail)",
+        "weather": "Weather (OpenWeather)",
+        "ok": "Working",
+        "mailMissing": "Not configured",
+        "weatherDown": "Not responding"
+      },
+      "ai": {
+        "title": "AI diagnosis",
+        "off": "Off: the AI key is missing on the server.",
+        "used": "{{used}} of {{total}} photos today",
+        "perPerson": "Per person per day",
+        "total": "Everyone per day",
+        "fromServer": "Server values apply.",
+        "custom": "Changed here.",
+        "save": "Save limits",
+        "saved": "Limits saved.",
+        "invalid": "The per-person limit cannot exceed the total (0 to 5000)."
+      },
+      "server": {
+        "title": "Server",
+        "db": "Database: version {{version}}",
+        "since": "Running since {{date}}",
+        "memory": "Memory: {{used}} of {{max}} MB"
+      },
+      "locked": "{{count}} accounts locked by failed attempts",
+      "noLocked": "No locked accounts",
+      "seeUsers": "See in Users",
+      "errors": {
+        "load": "Could not load the system status."
+      }
+    },
+    "usage": {
+      "title": "App usage",
+      "subtitle": "Who is signing in and what is being recorded.",
+      "weekly": "People who signed in per week",
+      "week": "Week of {{date}}",
+      "people": "{{count}} people",
+      "records": "Records in the last 30 days",
+      "modules": {
+        "JORNALES": "Workdays",
+        "COSECHAS": "Harvests",
+        "FUMIGACIONES": "Sprayings",
+        "ACTIVIDADES": "Activities",
+        "VENTAS": "Sales",
+        "GASTOS": "Expenses",
+        "PAGOS": "Payments",
+        "DIAGNOSTICOS": "AI diagnoses"
+      },
+      "inactive": "Farmers who have not signed in for {{days}} days",
+      "noneInactive": "Every active farmer signed in during this time.",
+      "never": "Never signed in",
+      "lastSeen": "Last seen: {{date}}",
+      "note": "Counted since the daily usage record exists; earlier weeks may be incomplete.",
+      "errors": {
+        "load": "Could not load the app usage."
+      }
+    },
+    "announce": {
+      "title": "Announcements",
+      "subtitle": "A notice in everyone's inbox (bell), or in one role's.",
+      "titleLabel": "Title",
+      "message": "Message",
+      "to": "To",
+      "all": "All active accounts",
+      "send": "Send announcement",
+      "confirmTitle": "Send the announcement?",
+      "confirmText": "It will reach {{to}}. This cannot be undone.",
+      "sent": "The announcement reached {{count}} people.",
+      "hint": "Use it for notices to everyone: maintenance, a new feature, an important change.",
+      "chars": "{{n}} of {{max}}",
+      "errors": {
+        "send": "Could not send the announcement."
       }
     }
   },
