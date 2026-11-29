@@ -29,10 +29,11 @@ import {
 } from '../../../core/data/worker.service';
 import { Trabajador, Nomina, Cargo, ResumenPagos } from '../../../core/models/worker.model';
 import { ConfirmService } from '../../../shared/confirm-dialog/confirm.service';
-import { PesosPipe, FechaPipe } from '../../../shared/format.pipe';
+import { PesosPipe } from '../../../shared/format.pipe';
 import { iniciales as inicialesDe } from '../../../shared/iniciales';
 import { mensajeDeError } from '../../../shared/error-message';
 import { filtrarTrabajadores } from './worker-filter';
+import { FichaTrabajadorComponent } from './worker-card';
 
 type ModoPanel = 'detalle' | 'nuevo' | 'editar' | 'cambiarCargo' | null;
 
@@ -45,9 +46,9 @@ type ModoPanel = 'detalle' | 'nuevo' | 'editar' | 'cambiarCargo' | null;
     ReactiveFormsModule,
     TranslatePipe,
     PesosPipe,
-    FechaPipe,
     ContarDirective,
     AyudaComponent,
+    FichaTrabajadorComponent,
   ],
   templateUrl: './worker-home.html',
   styleUrls: [
