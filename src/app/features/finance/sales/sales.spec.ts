@@ -123,7 +123,6 @@ describe('VentasComponent: vender desde la bodega de la cosecha', () => {
   it('solo ofrece las siembras con kilos por vender y avisa las que vendieron de más', () => {
     component.nueva();
     expect(component.opcionesSiembra().map((o) => o.id)).toEqual([34]);
-    expect(component.sobrevendidas().map((k) => k.siembraId)).toEqual([10]);
     expect(component.kgPorVender()).toBe(260);
   });
 

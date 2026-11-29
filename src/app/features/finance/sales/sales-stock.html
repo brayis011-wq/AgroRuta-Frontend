@@ -1,0 +1,56 @@
+<section class="tarjeta" id="kilos-por-vender">
+  <header>
+    <h2>
+      <i class="ti ti-building-warehouse" aria-hidden="true"></i>
+      {{ 'ventas.stock.title' | translate }}
+    </h2>
+  </header>
+  <p class="suave sub-tarjeta">{{ 'ventas.stock.hint' | translate }}</p>
+  @if (porVender().length) {
+    <div class="bodega-cosecha">
+      @for (k of porVender(); track k.siembraId) {
+        <div class="kilos">
+          <div class="kilos-info">
+            <strong>{{ nombreBodega(k) }}</strong>
+            <small
+              >{{ k.finca }} · {{ k.lote }}
+              @if (k.finalizada) {
+                · {{ 'ventas.stock.finished' | translate }}
+              }
+            </small>
+            <span class="kilos-cifra">{{
+              'ventas.stock.available' | translate: { kg: k.kgDisponibles }
+            }}</span>
+            <small
+              >{{ 'ventas.stock.of' | translate: { kg: k.kgCosechados } }} ·
+              {{
+                'ventas.stock.lastHarvest' | translate: { date: (k.ultimaCosecha | fecha) }
+              }}</small
+            >
+          </div>
+          <button type="button" class="btn btn-prim btn-sm" (click)="vender.emit(k)">
+            <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+            {{ 'ventas.stock.sell' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="suave">{{ 'ventas.stock.allSold' | translate }}</p>
+  }
+  @for (k of sobrevendidas(); track k.siembraId) {
+    <p class="kilos-aviso bloque-aviso">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      {{
+        'ventas.stock.oversold'
+          | translate
+            : {
+                name: nombreBodega(k),
+                lote: k.lote,
+                sold: k.kgVendidos,
+                harvested: k.kgCosechados,
+              }
+      }}
+    </p>
+  }
+</section>

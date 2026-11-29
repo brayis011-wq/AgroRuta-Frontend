@@ -1,0 +1,122 @@
+@let v = venta();
+<button
+  type="button"
+  class="overlay-l"
+  (click)="cerrar.emit()"
+  [attr.aria-label]="'common.cancel' | translate"
+></button>
+<dialog class="lado" open (keydown.escape)="cerrar.emit()">
+  <header class="lado-head">
+    <span class="ic azul" aria-hidden="true"><i class="ti ti-cash"></i></span>
+    <div>
+      <h2>{{ v.comprador }}</h2>
+      <p>{{ v.producto }} · {{ v.fecha | fecha }}</p>
+    </div>
+    <button
+      type="button"
+      class="btn-ic"
+      (click)="cerrar.emit()"
+      [attr.aria-label]="'common.cancel' | translate"
+    >
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+  </header>
+  <div class="lado-cuerpo">
+    @if (error()) {
+      <p class="aviso error" role="alert">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i> {{ error()! | translate }}
+      </p>
+    }
+    <dl class="cuentas">
+      <div>
+        <dt>{{ 'ventas.col.total' | translate }}</dt>
+        <dd>{{ v.total | pesos }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'ventas.paid' | translate }}</dt>
+        <dd>{{ v.abonado | pesos }}</dd>
+      </div>
+      <div class="saldo">
+        <dt>{{ 'ventas.col.balance' | translate }}</dt>
+        <dd>{{ v.saldo | pesos }}</dd>
+      </div>
+    </dl>
+    @if (v.abonos.length) {
+      <h3 class="sub">{{ 'ventas.payments' | translate }}</h3>
+      <ul class="abonos">
+        @for (a of v.abonos; track a.id) {
+          <li>
+            <span
+              >{{ a.fecha | fecha }} · {{ 'enums.metodoPago.' + a.metodo | translate }}
+              @if (a.observaciones) {
+                <small>{{ a.observaciones }}</small>
+              }
+            </span>
+            <strong>{{ a.monto | pesos }}</strong>
+            <button
+              type="button"
+              class="btn-ic peligro"
+              (click)="quitar.emit(a)"
+              [attr.aria-label]="'common.delete' | translate"
+            >
+              <i class="ti ti-trash" aria-hidden="true"></i>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    @if (v.saldo > 0) {
+      <form class="campos" (ngSubmit)="enviar()">
+        <h3 class="sub ancho">{{ 'ventas.newPayment' | translate }}</h3>
+        <label class="campo"
+          ><span>{{ 'ventas.amount' | translate }}</span>
+          <input
+            name="monto"
+            type="number"
+            min="1"
+            [max]="v.saldo"
+            step="any"
+            inputmode="numeric"
+            [(ngModel)]="abono.monto"
+            required
+          />
+        </label>
+        <label class="campo"
+          ><span>{{ 'ventas.date' | translate }}</span>
+          <input
+            name="fechaAbono"
+            type="date"
+            [min]="v.fecha"
+            [max]="hoy"
+            [(ngModel)]="abono.fecha"
+            required
+          />
+        </label>
+        <label class="campo ancho"
+          ><span>{{ 'ventas.method' | translate }}</span>
+          <select name="metodoAbono" [(ngModel)]="abono.metodo">
+            @for (m of metodos; track m) {
+              <option [value]="m">{{ 'enums.metodoPago.' + m | translate }}</option>
+            }
+          </select>
+        </label>
+        <label class="campo ancho"
+          ><span>{{ 'ventas.notes' | translate }}</span>
+          <input name="obsAbono" maxlength="255" [(ngModel)]="abono.observaciones" />
+        </label>
+        <footer class="lado-pie ancho">
+          <button type="button" class="btn btn-texto" (click)="abono.monto = v.saldo">
+            {{ 'ventas.payAll' | translate }}
+          </button>
+          <button type="submit" class="btn btn-prim" [disabled]="guardando() || !abono.monto">
+            <i class="ti ti-check" aria-hidden="true"></i> {{ 'ventas.savePayment' | translate }}
+          </button>
+        </footer>
+      </form>
+    } @else {
+      <p class="aviso verde">
+        <i class="ti ti-circle-check" aria-hidden="true"></i> {{ 'ventas.fullyPaid' | translate }}
+      </p>
+    }
+  </div>
+</dialog>

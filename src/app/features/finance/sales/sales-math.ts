@@ -52,3 +52,12 @@ export function diasVencida(vence: string | null | undefined, ahora = Date.now()
   const [y, m, d] = vence.split('-').map(Number);
   return Math.max(0, Math.round((ahora - new Date(y, m - 1, d).getTime()) / 86_400_000));
 }
+
+/** "Café Castillo"; si la siembra no tiene cultivo ni variedad, el nombre del lote */
+export function nombreBodega(k: {
+  cultivo?: string | null;
+  variedad?: string | null;
+  lote: string;
+}): string {
+  return [k.cultivo, k.variedad].filter(Boolean).join(' ') || k.lote;
+}
