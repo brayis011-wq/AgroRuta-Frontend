@@ -48,7 +48,12 @@ import { CostosSiembraComponent } from '../costs/costs';
 import { diasEntre, hoyIso } from '../stage-cycle/stage-cycle.logic';
 import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { ResumenSiembra, siembraActiva } from '../../../../core/models/crop.model';
-import { formatoFecha, formatoNumero, formatoNumeroHasta, localeDe } from '../../../../shared/format';
+import {
+  formatoFecha,
+  formatoNumero,
+  formatoNumeroHasta,
+  localeDe,
+} from '../../../../shared/format';
 import { WeatherService } from '../../../../core/data/weather.service';
 import { VentasService } from '../../../../core/data/finance.service';
 import { quedanPorCosecha } from '../../../../shared/harvest-stock';
