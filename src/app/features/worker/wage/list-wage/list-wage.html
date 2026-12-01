@@ -271,7 +271,13 @@
     (click)="cerrarPanel()"
     [attr.aria-label]="'workers.wages.list.panel.close' | translate"
   ></button>
-  <dialog class="lado" open (click)="$event.stopPropagation()" (keydown.escape)="cerrarPanel()">
+  <dialog
+    class="lado"
+    open
+    tabindex="-1"
+    (click)="$event.stopPropagation()"
+    (keydown.escape)="cerrarPanel()"
+  >
     <header class="lado-head">
       <span class="ic azul" aria-hidden="true"><i class="ti ti-file-invoice"></i></span>
       <div>

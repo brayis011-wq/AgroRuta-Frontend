@@ -71,14 +71,13 @@
 </section>
 
 @if (confirmando()) {
-  <div class="overlay" (click)="!enviando() && confirmando.set(false)">
-    <div
-      class="dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="anuncio-confirmar"
-      (click)="$event.stopPropagation()"
-    >
+  <div
+    class="overlay"
+    tabindex="-1"
+    (click)="$event.target === $event.currentTarget && !enviando() && confirmando.set(false)"
+    (keydown.escape)="!enviando() && confirmando.set(false)"
+  >
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="anuncio-confirmar">
       <h3 id="anuncio-confirmar">{{ 'admin.announce.confirmTitle' | translate }}</h3>
       <p>
         <strong>{{ titulo }}</strong>

@@ -1,4 +1,3 @@
-import { UltimoUsadoService } from '../../../../core/services/last-used.service';
 import { SiguienteCampoDirective } from '../../../../shared/next-field.directive';
 import {
   ChangeDetectionStrategy,
@@ -103,8 +102,6 @@ export class RegistrarCosecha implements OnInit {
   private kgManual = false;
 
   calidades = ['PRIMERA', 'SEGUNDA', 'TERCERA'];
-
-  private readonly ultimo = inject(UltimoUsadoService);
 
   private cargo(id: number | null): Trabajador['cargo'] | undefined {
     return this.equipo.find((t) => t.id === id)?.cargo;

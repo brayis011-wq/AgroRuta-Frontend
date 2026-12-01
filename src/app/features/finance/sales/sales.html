@@ -260,7 +260,7 @@
     (click)="form.set(null)"
     [attr.aria-label]="'common.cancel' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="form.set(null)">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="form.set(null)">
     <header class="lado-head">
       <span class="ic verde" aria-hidden="true"><i class="ti ti-shopping-cart"></i></span>
       <div>

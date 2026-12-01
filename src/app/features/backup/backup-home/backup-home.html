@@ -139,14 +139,13 @@
 
 <!-- Confirmación -->
 @if (modal) {
-  <div class="overlay" (click)="cerrarModal()">
-    <div
-      class="dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="backup-titulo"
-      (click)="$event.stopPropagation()"
-    >
+  <div
+    class="overlay"
+    tabindex="-1"
+    (click)="$event.target === $event.currentTarget && cerrarModal()"
+    (keydown.escape)="cerrarModal()"
+  >
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="backup-titulo">
       <h3 id="backup-titulo">
         {{
           (modal.mode === 'restore' ? 'backups.restoreModal.title' : 'backups.deleteModal.title')

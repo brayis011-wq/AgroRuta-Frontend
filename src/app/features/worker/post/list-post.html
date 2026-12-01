@@ -119,7 +119,7 @@
     (click)="mostrarForm = false"
     [attr.aria-label]="'common.cancel' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="mostrarForm = false">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="mostrarForm = false">
     <header class="lado-head">
       <span class="ic verde" aria-hidden="true"><i class="ti ti-tag"></i></span>
       <div>

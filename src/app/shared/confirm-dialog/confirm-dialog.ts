@@ -18,14 +18,19 @@ import { ConfirmService } from './confirm.service';
   imports: [TranslatePipe],
   template: `
     @if (servicio.pendiente(); as p) {
-      <div class="overlay" (click)="servicio.responder(false)">
+      <!-- Escape lo atiende el @HostListener del documento -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+      <div
+        class="overlay"
+        tabindex="-1"
+        (click)="$event.target === $event.currentTarget && servicio.responder(false)"
+      >
         <div
           class="dialog"
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="confirm-titulo"
           aria-describedby="confirm-mensaje"
-          (click)="$event.stopPropagation()"
         >
           <h2 id="confirm-titulo">{{ p.titulo || ('confirmDialog.title' | translate) }}</h2>
           <p id="confirm-mensaje">{{ p.mensaje }}</p>

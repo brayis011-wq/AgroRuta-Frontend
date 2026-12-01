@@ -154,8 +154,10 @@ textarea::placeholder {
   outline-color: var(--ar-verde-600);
 }
 
-/* Transición entre páginas: solo se anima el contenido, el menú lateral queda fijo */
-.main {
+/* Transición entre páginas: solo se anima el contenido, el menú lateral queda fijo.
+   El nombre se pone solo mientras dura la transición (data-nav lo marca nav-direction.ts): fijo, encerraba
+   los diálogos del contenido en su propia capa y el menú lateral les tapaba el borde izquierdo. */
+:root[data-nav] .main {
   view-transition-name: contenido;
 }
 ::view-transition-old(root),
