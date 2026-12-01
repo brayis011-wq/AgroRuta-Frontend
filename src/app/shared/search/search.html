@@ -1,5 +1,5 @@
 @if (abierto()) {
-  <div class="velo" (click)="cerrar()"></div>
+  <div class="velo" tabindex="-1" (click)="cerrar()" (keydown.escape)="cerrar()"></div>
   <div class="caja" role="dialog" aria-modal="true" [attr.aria-label]="'search.title' | translate">
     <div class="entrada">
       <i class="ti ti-search" aria-hidden="true"></i>
@@ -35,8 +35,10 @@
           role="option"
           [attr.aria-selected]="i === indice()"
           [class.activo]="i === indice()"
+          tabindex="-1"
           (mouseenter)="indice.set(i)"
           (click)="ir(r)"
+          (keydown.enter)="ir(r)"
           [style.animation-delay.ms]="i * 18"
         >
           <span [class]="'ic ' + r.tipo"><i class="ti {{ r.icono }}" aria-hidden="true"></i></span>

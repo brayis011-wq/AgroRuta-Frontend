@@ -5,7 +5,7 @@
   (click)="cerrar.emit()"
   [attr.aria-label]="'common.cancel' | translate"
 ></button>
-<dialog class="lado" open (keydown.escape)="cerrar.emit()">
+<dialog class="lado" open tabindex="-1" (keydown.escape)="cerrar.emit()">
   <header class="lado-head">
     <span class="ic azul" aria-hidden="true"><i class="ti ti-cash"></i></span>
     <div>

@@ -46,7 +46,6 @@ import { LaboresRepetidasComponent } from '../recurring/recurring';
 import { PresupuestoSiembraComponent } from '../budget/budget';
 import { CostosSiembraComponent } from '../costs/costs';
 import { diasEntre, hoyIso } from '../stage-cycle/stage-cycle.logic';
-import { ConfirmService } from '../../../../shared/confirm-dialog/confirm.service';
 import { ResumenSiembra, siembraActiva } from '../../../../core/models/crop.model';
 import {
   formatoFecha,
@@ -115,7 +114,6 @@ export class DetalleSiembraComponent implements OnInit, OnDestroy {
   readonly nombreCultivo = nombreDeCultivo;
   private readonly translate = inject(TranslateService);
   private readonly lang = inject(LanguageService);
-  private readonly confirm = inject(ConfirmService);
   private readonly weather = inject(WeatherService);
   private readonly avisos = inject(AvisosService);
   private readonly ventas = inject(VentasService);

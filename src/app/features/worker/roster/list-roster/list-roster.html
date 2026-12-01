@@ -354,7 +354,7 @@
     (click)="mostrarForm = false"
     [attr.aria-label]="'workers.home.panel.close' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="mostrarForm = false">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="mostrarForm = false">
     <header class="lado-head">
       <span class="ic azul" aria-hidden="true"><i class="ti ti-file-plus"></i></span>
       <div>
@@ -437,7 +437,7 @@
     (click)="mostrarEquipo = false"
     [attr.aria-label]="'workers.home.panel.close' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="mostrarEquipo = false">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="mostrarEquipo = false">
     <header class="lado-head">
       <span class="ic verde" aria-hidden="true"><i class="ti ti-users-group"></i></span>
       <div>

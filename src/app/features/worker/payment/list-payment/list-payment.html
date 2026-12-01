@@ -188,7 +188,7 @@
     (click)="cerrarDetalle()"
     [attr.aria-label]="'workers.payments.panel.close' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="cerrarDetalle()">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="cerrarDetalle()">
     <header class="lado-head">
       <span class="ic verde" aria-hidden="true"
         ><i class="ti" [class]="metodoIcono(p.metodoPago)"></i

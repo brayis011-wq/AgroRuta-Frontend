@@ -203,14 +203,13 @@
 
 <!-- Herramientas de un usuario: sesiones y enlaces por correo -->
 @if (herramientas; as h) {
-  <div class="overlay" (click)="cerrarHerramientas()">
-    <div
-      class="dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="herramientas-titulo"
-      (click)="$event.stopPropagation()"
-    >
+  <div
+    class="overlay"
+    tabindex="-1"
+    (click)="$event.target === $event.currentTarget && cerrarHerramientas()"
+    (keydown.escape)="cerrarHerramientas()"
+  >
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="herramientas-titulo">
       <h3 id="herramientas-titulo">
         {{ 'admin.users.tools.title' | translate: { name: h.usuario.nombre } }}
       </h3>
@@ -296,14 +295,13 @@
 
 <!-- Confirmación -->
 @if (pendiente; as p) {
-  <div class="overlay" (click)="cancelar()">
-    <div
-      class="dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirmar-titulo"
-      (click)="$event.stopPropagation()"
-    >
+  <div
+    class="overlay"
+    tabindex="-1"
+    (click)="$event.target === $event.currentTarget && cancelar()"
+    (keydown.escape)="cancelar()"
+  >
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
       @if (p.tipo === 'rol') {
         <h3 id="confirmar-titulo">{{ 'admin.users.confirm.roleTitle' | translate }}</h3>
         <p>

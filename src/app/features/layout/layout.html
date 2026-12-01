@@ -334,7 +334,12 @@
 
   <!-- Atajos de teclado: se ven con "?" -->
   @if (ayudaAtajos()) {
-    <div class="atajos-velo" (click)="ayudaAtajos.set(false)"></div>
+    <div
+      class="atajos-velo"
+      tabindex="-1"
+      (click)="ayudaAtajos.set(false)"
+      (keydown.escape)="ayudaAtajos.set(false)"
+    ></div>
     <div
       class="atajos"
       role="dialog"
@@ -389,6 +394,7 @@
   </main>
 
   <!-- Barra inferior (celular) -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegación: el clic llega de los enlaces, y Enter en un enlace también lo dispara -->
   <nav
     class="barra"
     [class.oculta]="barraOculta() || escribiendo()"

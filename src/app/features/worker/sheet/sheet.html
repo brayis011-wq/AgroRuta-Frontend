@@ -242,7 +242,13 @@
     (click)="pidiendo.set(null)"
     [attr.aria-label]="'common.cancel' | translate"
   ></button>
-  <dialog class="kilos-d" open (keydown.escape)="pidiendo.set(null)" aria-labelledby="kilos-titulo">
+  <dialog
+    class="kilos-d"
+    open
+    tabindex="-1"
+    (keydown.escape)="pidiendo.set(null)"
+    aria-labelledby="kilos-titulo"
+  >
     <form (ngSubmit)="confirmarKilos()">
       <h2 id="kilos-titulo">
         <i class="ti ti-scale" aria-hidden="true"></i> {{ 'workers.sheet.kilosTitle' | translate }}

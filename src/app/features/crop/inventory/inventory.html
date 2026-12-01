@@ -240,7 +240,7 @@
     (click)="cerrar()"
     [attr.aria-label]="'common.cancel' | translate"
   ></button>
-  <dialog class="lado" open (keydown.escape)="cerrar()">
+  <dialog class="lado" open tabindex="-1" (keydown.escape)="cerrar()">
     <header class="lado-head">
       <span class="ic verde" aria-hidden="true"
         ><i
